@@ -1,24 +1,323 @@
 <!DOCTYPE html>
-<!-- saved from url=(0041)https://gsap-webflow-offbrand.webflow.io/ -->
-<html data-wf-domain="gsap-webflow-offbrand.webflow.io" data-wf-page="67fea42b19018db93e3fe13a"
-  data-wf-site="67fea42b19018db93e3fe132" class="w-mod-js lenis lenis-scrolling lenis-smooth">
+<!-- Portfolio of Sachit — Software Developer · AI Engineer · Full-Stack & Android Developer -->
+<html lang="en" class="w-mod-js lenis lenis-scrolling lenis-smooth">
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
   <style>
+    :root {
+      --secondary: #ffe9cf;
+      --primary: #270f03;
+      --white: #fef8f1;
+      --surface-card: #fffdf9;
+      --surface-elevated: #fff9ef;
+      --text-main: #080808;
+      --text-muted: rgba(39, 15, 3, 0.72);
+      --border-ink: #080808;
+      --shadow-ink: #080808;
+      --flower-bg: #3d77ff;
+      --sky-filter: none;
+      --input-bg: rgba(255, 255, 255, 0.78);
+      --input-border: rgba(39, 15, 3, 0.28);
+      --input-focus-bg: #ffffff;
+      --footer-bg: #270f03;
+      --footer-fg: #ffe9cf;
+      --footer-border: rgba(255, 233, 207, 0.3);
+      --cartoon-bg: transparent;
+      --theme-btn-bg: #fffdf9;
+      --theme-btn-fg: #080808;
+      --j-card-bg: #fffdfa;
+    }
+
+    html[data-theme="dark"],
+    html[data-theme="dark"] body {
+      --secondary: #14100d;
+      --primary: #f5e6d3;
+      --white: #1e1814;
+      --surface-card: #211a15;
+      --surface-elevated: #28201a;
+      --text-main: #f5e6d3;
+      --text-muted: rgba(245, 230, 211, 0.76);
+      --border-ink: #f5e6d3;
+      --shadow-ink: #000000;
+      --flower-bg: #152b5c;
+      --sky-filter: brightness(0.45) contrast(1.1) saturate(0.85);
+      --input-bg: rgba(34, 27, 22, 0.92);
+      --input-border: rgba(245, 230, 211, 0.28);
+      --input-focus-bg: #2b221c;
+      --footer-bg: #0b0806;
+      --footer-fg: #f5e6d3;
+      --footer-border: rgba(245, 230, 211, 0.22);
+      --cartoon-bg: #ffe9cf;
+      --theme-btn-bg: #211a15;
+      --theme-btn-fg: #ffe600;
+      --j-card-bg: #211a15;
+    }
+
+    body,
+    .sec,
+    .flower-sticky-container,
+    .more-proj-card,
+    .service-card,
+    .social-card-inner,
+    .j-card,
+    .cw-input,
+    .cw-submit-btn {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    body {
+      background-color: var(--secondary) !important;
+      color: var(--primary) !important;
+    }
+
+    .theme-toggle-btn {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--theme-btn-bg);
+      color: var(--theme-btn-fg);
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 3px 3px 0px var(--shadow-ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5px 5px 0px var(--shadow-ink);
+    }
+
+    .theme-toggle-btn:focus-visible {
+      outline: 2px solid #3d77ff;
+      outline-offset: 2px;
+    }
+
+    @media screen and (max-width: 767px) {
+      .theme-toggle-btn {
+        top: 12px;
+        right: 62px;
+        padding: 7px 11px;
+        font-size: 11.5px;
+        height: 38px;
+      }
+      .nav-w .nav {
+        justify-content: flex-start !important;
+        padding: 12px 124px 0 14px !important;
+      }
+      .logo-banner-w a {
+        gap: 8px !important;
+      }
+      .logo-badge-text {
+        font-size: 9px !important;
+        padding: 2px 7px !important;
+      }
+    }
+
+    @media screen and (max-width: 440px) {
+      .theme-toggle-btn {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        justify-content: center;
+      }
+      #theme-toggle-label {
+        display: none;
+      }
+      .nav-w .nav {
+        padding-right: 108px !important;
+      }
+      .logo-badge-text {
+        display: none !important;
+      }
+    }
+
+    .mobile-nav-toggle,
+    .mobile-nav-drawer,
+    .mobile-nav-backdrop {
+      display: none !important;
+    }
+
+    @media screen and (max-width: 767px) {
+      .mobile-nav-toggle {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 99999;
+        width: 42px;
+        height: 38px;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        background: #ffe600;
+        color: #080808;
+        border: 2.5px solid var(--border-ink);
+        box-shadow: 3px 3px 0px var(--shadow-ink);
+        border-radius: 999px;
+        cursor: pointer;
+        padding: 0;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+      }
+
+      .mobile-nav-toggle:hover,
+      .mobile-nav-toggle[aria-expanded="true"] {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0px var(--shadow-ink);
+      }
+
+      .mobile-nav-toggle:focus-visible {
+        outline: 2px solid #3d77ff;
+        outline-offset: 2px;
+      }
+
+      .mobile-nav-backdrop {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        z-index: 99997;
+        background: rgba(8, 8, 8, 0.35);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .mobile-nav-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-nav-drawer {
+        display: block !important;
+        position: fixed;
+        top: 60px;
+        left: 12px;
+        right: 12px;
+        z-index: 99998;
+        background: var(--surface-card);
+        color: var(--text-main);
+        border: 3px solid var(--border-ink);
+        box-shadow: 6px 6px 0px var(--shadow-ink);
+        border-radius: 16px;
+        padding: 14px;
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .mobile-nav-drawer.is-open {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .mobile-nav-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px 10px;
+        margin-bottom: 10px;
+        border-bottom: 2px solid var(--border-ink);
+        font-family: 'Work Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .mobile-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        border: 2px solid var(--border-ink);
+        background: var(--surface-elevated);
+        color: var(--text-main);
+        text-decoration: none;
+        font-family: 'Work Sans', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      }
+
+      .mobile-nav-link:active {
+        transform: translate(1px, 1px);
+      }
+
+      .mobile-nav-link.is-active {
+        background: var(--primary);
+        color: var(--secondary);
+      }
+
+      .mobile-nav-link.is-resume {
+        background: #ffe600;
+        color: #080808;
+        box-shadow: 2.5px 2.5px 0px var(--shadow-ink);
+      }
+    }
+
     .wf-force-outline-none[tabindex="-1"]:focus {
       outline: none;
     }
   
     /* CloudWatchForm Input & Button Styles */
+    .cw-input {
+      background: var(--input-bg) !important;
+      border-color: var(--input-border) !important;
+      color: var(--primary) !important;
+    }
+    .cw-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
     .cw-input:focus {
-      border-color: #270f03 !important;
-      background: #ffffff !important;
-      box-shadow: 0 0 0 3px rgba(39, 15, 3, 0.12) !important;
+      border-color: var(--primary) !important;
+      background: var(--input-focus-bg) !important;
+      box-shadow: 0 0 0 3px rgba(61, 119, 255, 0.22) !important;
+    }
+    .cw-submit-btn {
+      background-color: var(--primary) !important;
+      color: var(--secondary) !important;
+      border-color: var(--primary) !important;
     }
     .cw-submit-btn:hover {
       background-color: #3d77ff !important;
       border-color: #3d77ff !important;
+      color: #ffffff !important;
       transform: translateY(-2px) !important;
       box-shadow: 0 8px 24px rgba(61, 119, 255, 0.35) !important;
     }
@@ -26,12 +325,44 @@
     /* ==========================================================================
        EDITORIAL CONTACT SECTION & NEO-BRUTALIST DECORATIONS
        ========================================================================== */
+    .social-card-inner {
+      background: var(--surface-elevated) !important;
+      border-color: var(--border-ink) !important;
+      box-shadow: 4px 4px 0px var(--shadow-ink) !important;
+      color: var(--text-main) !important;
+    }
     .social-neo-card:hover .social-card-inner {
       transform: translate(-3px, -3px) !important;
-      box-shadow: 7px 7px 0px #080808 !important;
+      box-shadow: 7px 7px 0px var(--shadow-ink) !important;
     }
     .social-neo-card:hover .social-arrow-icon {
       transform: translate(2px, -2px) !important;
+    }
+
+    .cartoon-face-wrap {
+      background: var(--cartoon-bg) !important;
+    }
+    html[data-theme="dark"] .cartoon-face-wrap {
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--shadow-ink);
+    }
+
+    .img-sky {
+      filter: var(--sky-filter);
+      transition: filter 0.35s ease;
+    }
+
+    .sec.footer {
+      background-color: var(--footer-bg) !important;
+      color: var(--footer-fg) !important;
+    }
+    .footer,
+    .footer-logo,
+    footer .link-li-w.footer {
+      color: var(--footer-fg) !important;
+    }
+    .footer-line.separator {
+      border-bottom-color: var(--footer-border) !important;
     }
 
     @media screen and (max-width: 1023px) {
@@ -71,24 +402,74 @@
     }
 </style>
   <link href="https://cdn.prod.website-files.com/" rel="preconnect" crossorigin="anonymous">
-  <title>Jishnu Mondal — Full Stack Developer & System Architect</title>
+  <title>Sachit — Software Developer · Full-Stack & Android</title>
   <meta
-    content="Portfolio of Jishnu Mondal — Full Stack Developer & System Architect. Building scalable distributed systems, cloud architectures, and fluid interactive web applications."
-    name="description">
-  <meta content="Jishnu Mondal — Full Stack Developer & System Architect" property="og:title">
-  <meta
-    content="Portfolio of Jishnu Mondal — Full Stack Developer & System Architect. Building scalable distributed systems, cloud architectures, and fluid interactive web applications."
-    property="og:description">
-  <meta content="./assets/og-image.png"
-    property="og:image">
-  <meta content="Jishnu Mondal — Full Stack Developer & System Architect" name="twitter:title">
-  <meta
-    content="Portfolio of Jishnu Mondal — Full Stack Developer & System Architect. Building scalable distributed systems, cloud architectures, and fluid interactive web applications."
-    name="twitter:description">
-  <meta content="./assets/og-image.png"
-    name="twitter:image">
+    name="description"
+    content="Portfolio of Sachit — Student developer building full-stack web apps, native Android apps, AI integrations, and MCP tooling.">
+  <meta name="author" content="Sachit">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffe9cf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14100d" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph / Social Unfurling -->
   <meta property="og:type" content="website">
-  <meta content="summary_large_image" name="twitter:card">
+  <meta property="og:site_name" content="Sachit — Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Sachit — Software Developer · Full-Stack &amp; Android">
+  <meta
+    property="og:description"
+    content="Portfolio of Sachit — Student developer building full-stack web apps, native Android apps, AI integrations, and MCP tooling.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sachit — Software Developer, AI Engineer, Full-Stack and Android Developer Portfolio">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sachit — Software Developer · Full-Stack &amp; Android">
+  <meta
+    name="twitter:description"
+    content="Portfolio of Sachit — Student developer building full-stack web apps, native Android apps, AI integrations, and MCP tooling.">
+  <meta name="twitter:image" content="/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Sachit — Software Developer, AI Engineer, Full-Stack and Android Developer Portfolio">
+
+  <script>
+    (function () {
+      try {
+        var pageUrl = window.location.origin + window.location.pathname;
+        var imageUrl = window.location.origin + '/assets/og-image.png';
+        var canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        canonical.href = pageUrl;
+        document.head.appendChild(canonical);
+
+        var ogUrl = document.createElement('meta');
+        ogUrl.setAttribute('property', 'og:url');
+        ogUrl.setAttribute('content', pageUrl);
+        document.head.appendChild(ogUrl);
+
+        var ogImg = document.querySelector('meta[property="og:image"]');
+        if (ogImg) ogImg.setAttribute('content', imageUrl);
+        var twImg = document.querySelector('meta[name="twitter:image"]');
+        if (twImg) twImg.setAttribute('content', imageUrl);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sachit",
+      "jobTitle": "Software Developer · AI Engineer · Full-Stack & Android Developer",
+      "description": "Student developer building full-stack web apps, native Android apps, AI integrations, and MCP tooling.",
+      "email": "mailto:sachit1751@gmail.com",
+      "sameAs": [
+        "https://github.com/sachit1751-art",
+        "https://www.linkedin.com/in/sachit1751"
+      ]
+    }
+  </script>
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <meta content="Webflow" name="generator">
   <link href="./Gsap X Webflow_files/gsap-webflow-offbrand.webflow.shared.1d2cc8aa4.min.css" rel="stylesheet"
@@ -405,7 +786,6 @@
     :root {
       --j-yellow: #ffe600;
       --j-black: #000000;
-      --j-card-bg: #fffdfa;
       --j-pink: #ff5277;
       --j-green: #22c55e;
       --j-blue: #38bdf8;
@@ -502,15 +882,15 @@
     /* Card Styling */
     .j-card {
       background: var(--j-card-bg) !important;
-      border: 3.5px solid #000000 !important;
+      border: 3.5px solid var(--border-ink) !important;
       border-radius: 14px !important;
-      box-shadow: 4px 4px 0px #000000 !important;
+      box-shadow: 4px 4px 0px var(--shadow-ink) !important;
       padding: 0.65rem 0.95rem !important;
-      color: #000000 !important;
+      color: var(--text-main) !important;
       font-size: clamp(0.72rem, 0.88vw, 0.94rem) !important;
       line-height: 1.35 !important;
       font-weight: 600 !important;
-      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
     .j-milestone:hover .j-card {
@@ -551,14 +931,14 @@
     .j-badge-white {
       display: inline-flex !important;
       align-items: center !important;
-      background: #ffffff !important;
-      color: #000000 !important;
+      background: var(--surface-card) !important;
+      color: var(--text-main) !important;
       font-weight: 750 !important;
       font-size: clamp(0.7rem, 0.84vw, 0.92rem) !important;
       padding: 0.18rem 0.55rem !important;
-      border: 2.5px solid #000000 !important;
+      border: 2.5px solid var(--border-ink) !important;
       border-radius: 6px !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      box-shadow: 2px 2px 0px var(--shadow-ink) !important;
       white-space: nowrap !important;
     }
 
@@ -646,7 +1026,7 @@
       display: flex !important;
       align-items: flex-start !important;
       gap: 0.45rem !important;
-      color: #111111 !important;
+      color: var(--text-main) !important;
       font-size: clamp(0.72rem, 0.84vw, 0.94rem) !important;
       font-weight: 600 !important;
     }
@@ -654,7 +1034,7 @@
     .j-list li::before {
       content: "•";
       font-size: 1.2em;
-      color: #000000;
+      color: var(--text-main);
       line-height: 1;
     }
 
@@ -701,8 +1081,8 @@
 
         /* ==========================================================================
    NAVIGATION: TWO SEPARATE SECTIONS (HERO ONLY)
-   Section 1: Top Brand Header [JISHNU MONDAL FULL STACK DEV]
-   Section 2: Secondary Section Pill Nav [Architecture, Projects, ...]
+   Section 1: Top Brand Header [SACHIT FULL-STACK & ANDROID]
+   Section 2: Secondary Section Pill Nav
    ========================================================================== */
 .nav-w {
   position: absolute !important;
@@ -753,7 +1133,7 @@
   border-radius: 9999px !important;
   padding: 0.45rem 0.35rem !important;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08) !important;
-  border: 1px solid rgba(39, 15, 3, 0.12) !important;
+  border: 1px solid var(--input-border) !important;
   pointer-events: auto !important;
   overflow: visible !important;
 }
@@ -791,16 +1171,16 @@
   font-weight: 500 !important;
   line-height: 1.2 !important;
   border-radius: 9999px !important;
-  color: rgba(39, 15, 3, 0.72) !important;
+  color: var(--text-muted) !important;
   background-color: transparent !important;
   transition: color 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease !important;
   user-select: none !important;
-  opacity: 0.85 !important;
+  opacity: 0.9 !important;
 }
 
     /* Active or hovered item text (pill under it) */
     .sub-nav-w .link-li-w.active-pill-text {
-      color: #ffe9cf !important;
+      color: var(--secondary) !important;
       opacity: 1 !important;
       font-weight: 600 !important;
     }
@@ -851,7 +1231,7 @@
       top: 0 !important;
       width: 100% !important;
       height: 100vh !important;
-      background-color: #3d77ff !important;
+      background-color: var(--flower-bg, #3d77ff) !important;
       overflow: hidden !important;
       display: flex !important;
       align-items: center !important;
@@ -1153,6 +1533,149 @@
       transform-origin: center center;
     }
 
+    .proj-showcase-card {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 14px;
+      padding: 20px 22px;
+      box-sizing: border-box;
+      align-items: center;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-showcase-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .proj-showcase-kicker {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .proj-showcase-title {
+      font-family: 'Anton', Impact, Arial, sans-serif;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .proj-showcase-desc {
+      font-family: 'Work Sans', sans-serif;
+      font-size: clamp(11.5px, 1.05vw, 13px);
+      line-height: 1.38;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .proj-showcase-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .proj-showcase-tag {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1.5px solid currentColor;
+      opacity: 0.92;
+    }
+
+    .proj-showcase-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      z-index: 1;
+    }
+
+    @media screen and (max-width: 560px) {
+      .proj-showcase-card {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+      .proj-showcase-visual {
+        display: none;
+      }
+    }
+
+    .more-projects-wrap {
+      max-width: 56rem;
+      margin: 4.5rem auto 0 auto;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 4;
+    }
+
+    .more-projects-title {
+      font-family: 'Anton', Impact, Arial, sans-serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--primary);
+      text-align: center;
+      margin: 0 0 1.25rem 0;
+    }
+
+    .more-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .more-proj-card {
+      background: var(--surface-card);
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--shadow-ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .more-proj-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--shadow-ink);
+    }
+
+    .more-proj-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Anton', Impact, Arial, sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .more-proj-desc {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
     /* Visit Site Button: Pops out from BEHIND the image towards the RIGHT, Blue #3d77ff ONLY on HOVER */
     #flip .flip-visit-btn {
       position: absolute !important;
@@ -1396,16 +1919,38 @@
       }
     </style>
   </div>
-        <nav data-module="nav" class="nav-w">
+  <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle dark mode" aria-pressed="false">
+    <span id="theme-toggle-icon" aria-hidden="true" style="display:inline-flex;align-items:center;"></span>
+    <span id="theme-toggle-label">Dark</span>
+  </button>
+  <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+    <span id="mobile-nav-icon" aria-hidden="true" style="display:inline-flex;align-items:center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+    </span>
+  </button>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
+  <div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <span>Jump to Section</span>
+      <span>Sachit</span>
+    </div>
+    <div class="mobile-nav-grid">
+      <a href="#hero" class="mobile-nav-link is-active" data-mobile-section="hero"><span>Home</span><span>↑</span></a>
+      <a href="#flip" class="mobile-nav-link" data-mobile-section="flip"><span>Projects</span><span>→</span></a>
+      <a href="#scrolltrigger" class="mobile-nav-link" data-mobile-section="scrolltrigger"><span>Journey</span><span>→</span></a>
+      <a href="#services" class="mobile-nav-link" data-mobile-section="services"><span>Focus</span><span>→</span></a>
+      <a href="#contact" class="mobile-nav-link" data-mobile-section="contact"><span>Contact</span><span>→</span></a>
+      <a href="resume.html" class="mobile-nav-link is-resume"><span>Resume</span><span>↗</span></a>
+    </div>
+  </div>
+  <nav data-module="nav" class="nav-w">
     <div class="nav">
       <div class="logo-banner-w" style="display:flex; align-items:center; gap:16px;">
         <a href="#hero" style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:10px;">
           <span
-            style="font-family:'Anton',sans-serif; font-size:22px; letter-spacing:0.04em; color:currentColor; text-transform:uppercase;">JISHNU
-            MONDAL</span>
-          <span
-            style="font-family:'Worksans',sans-serif; font-size:10px; font-weight:600; padding:3px 8px; border-radius:99px; background:rgba(16,205,0,0.18); border:1px solid rgba(16,205,0,0.35); color:#10CD00; letter-spacing:0.06em; text-transform:uppercase;">FULL
-            STACK DEV</span>
+            style="font-family:'Anton',sans-serif; font-size:22px; letter-spacing:0.04em; color:currentColor; text-transform:uppercase;">SACHIT</span>
+          <span class="logo-badge-text"
+            style="font-family:'Worksans',sans-serif; font-size:10px; font-weight:600; padding:3px 8px; border-radius:99px; background:rgba(16,205,0,0.18); border:1px solid rgba(16,205,0,0.35); color:#10CD00; letter-spacing:0.06em; text-transform:uppercase;">FULL-STACK &amp; ANDROID</span>
         </a>
       </div>
     </div>
@@ -1418,51 +1963,51 @@
           <div class="kinetic-strips-wrapper">
             <div class="kinetic-row kinetic-row-0" data-row="0">
               <div class="kinetic-track" data-direction="left" data-speed="28">
-                <div class="kinetic-group"><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span></div>
+                <div class="kinetic-group"><span class="k-box">React</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Express</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Kotlin</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Kotlin and Java" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
+                <div class="kinetic-group" aria-hidden="true"><span class="k-box">React</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Express</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Kotlin</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Kotlin and Java" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
               </div>
             </div>
             <div class="kinetic-row kinetic-row-1" data-row="1">
               <div class="kinetic-track" data-direction="right" data-speed="20">
-                <div class="kinetic-group"><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span></div>
+                <div class="kinetic-group"><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="PostgreSQL" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Supabase</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="Supabase" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Express</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
+                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="PostgreSQL" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Supabase</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="Supabase" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Express</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
               </div>
             </div>
             <div class="kinetic-row kinetic-row-2" data-row="2">
               <div class="kinetic-track" data-direction="left" data-speed="32">
-                <div class="kinetic-group"><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span></div>
+                <div class="kinetic-group"><span class="k-box">Jetpack Compose</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Jetpack Compose" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Claude API</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Claude API" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">MCP</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="MCP" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Three.js</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="Three.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Vite</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Vite" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
+                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Jetpack Compose</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Jetpack Compose" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Claude API</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Claude API" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">MCP</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="MCP" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Three.js</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="Three.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Vite</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Vite" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
               </div>
             </div>
             <div class="kinetic-row kinetic-row-3" data-row="3">
               <div class="kinetic-track" data-direction="right" data-speed="18">
-                <div class="kinetic-group"><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span></div>
+                <div class="kinetic-group"><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">React</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Express</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Wear OS</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Wear OS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Room / SQLite</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Room SQLite" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">WebGL</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="WebGL" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">GSAP</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="GSAP" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
+                <div class="kinetic-group" aria-hidden="true"><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">React</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Express</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Wear OS</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Wear OS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Room / SQLite</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Room SQLite" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">WebGL</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="WebGL" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">GSAP</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="GSAP" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
               </div>
             </div>
             <div class="kinetic-row kinetic-row-4" data-row="4">
               <div class="kinetic-track" data-direction="left" data-speed="24">
-                <div class="kinetic-group"><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span></div>
+                <div class="kinetic-group"><span class="k-box">Express</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Kotlin</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Kotlin" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">OpenAI API</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="OpenAI API" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">JSON-RPC</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JSON-RPC" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
+                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Express</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Kotlin</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Kotlin" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">OpenAI API</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="OpenAI API" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">JSON-RPC</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JSON-RPC" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
               </div>
             </div>
             <div class="kinetic-row kinetic-row-5" data-row="5">
               <div class="kinetic-track" data-direction="right" data-speed="22">
-                <div class="kinetic-group"><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span></div>
+                <div class="kinetic-group"><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Capacitor</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Capacitor" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
+                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Capacitor</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Capacitor" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
               </div>
             </div>
             <div class="kinetic-row kinetic-row-6" data-row="6">
               <div class="kinetic-track" data-direction="left" data-speed="26">
-                <div class="kinetic-group"><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Docker</span><span class="k-accent"><img src="./assets/tech-icons/docker.png" alt="Docker" class="k-accent-img"></span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span></div>
+                <div class="kinetic-group"><span class="k-box">REST APIs</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="REST APIs" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="PostgreSQL" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Android SDK</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Android SDK" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">React</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Canvas</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="Canvas" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
+                <div class="kinetic-group" aria-hidden="true"><span class="k-box">REST APIs</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="REST APIs" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="PostgreSQL" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Android SDK</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Android SDK" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">React</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span><span class="k-box">Canvas</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="Canvas" class="k-accent-img" width="64" height="64" decoding="async" fetchpriority="low"></span></div>
               </div>
             </div>
           </div>
         </div>
         <div class="comp">
-          <h1 data-hero="title" class="font-c hero-text"><span class="main-he-span">Turning Ideas into</span><span
-              class="main-he-span">Digital Experiences.</span></h1>
+          <h1 data-hero="title" class="font-c hero-text"><span class="main-he-span">Building Things</span><span
+              class="main-he-span">That Work.</span></h1>
         </div>
         <div class="comp toggle-w"><svg xmlns="http://www.w3.org/2000/svg" width="100%" fill="none"
             viewBox="0 0 1384 1012" data-hero="scribble" class="scribbles-svg">
@@ -1517,7 +2062,7 @@
             </span>
           </label></div>
         <div class="comp">
-          <div data-hero="par" class="par-base _w-ch">Engineering scalable digital systems, intelligent backends, and seamless user experiences. Bridging complex architecture with thoughtful frontend craftsmanship.</div>
+          <div data-hero="par" class="par-base _w-ch">Student developer building full-stack web apps, native Android software, AI integrations, MCP tooling, and practical automation workflows.</div>
         </div>
 
   </div>
@@ -1943,14 +2488,14 @@
       <!-- Behind-the-Flower Scroll Typography Layer -->
       <div class="flower-bg-typography" aria-hidden="true">
         <div class="flower-bg-col flower-bg-col-left">
-          <span class="flower-bg-word">CREATIVE</span>
-          <span class="flower-bg-word accent">CRAFT</span>
-          <span class="flower-bg-word">ENGINEERING</span>
+          <span class="flower-bg-word">LEARN</span>
+          <span class="flower-bg-word accent">BY</span>
+          <span class="flower-bg-word">BUILDING</span>
         </div>
         <div class="flower-bg-col flower-bg-col-right">
-          <span class="flower-bg-word">DIGITAL</span>
-          <span class="flower-bg-word accent">MOTION</span>
-          <span class="flower-bg-word">EXPERIENCE</span>
+          <span class="flower-bg-word">SIMPLE</span>
+          <span class="flower-bg-word accent">DESIGN</span>
+          <span class="flower-bg-word">FIRST</span>
         </div>
       </div>
 
@@ -2027,10 +2572,10 @@
               <span class="flower-card-inner">06</span>
             </div>
           </div>
-          <!-- 4. 20 -->
+          <!-- 4. AI -->
           <div class="flower-card flower-card-20">
             <div class="flower-card-mask">
-              <span class="flower-card-inner">20</span>
+              <span class="flower-card-inner">AI</span>
             </div>
           </div>
         </div>
@@ -2149,131 +2694,242 @@
         <!-- SECTION HEADING: SELECTED PROJECTS -->
         <div class="selected-projects-header" style="text-align: center; margin-bottom: 3.5rem; padding-top: 1rem; position: relative; z-index: 5;">
           <div style="overflow: hidden; display: inline-block; padding-bottom: 6px;">
-            <h2 class="selected-projects-title font-c" style="font-family: 'Anton', Impact, Arial, sans-serif; font-size: clamp(3rem, 7.5vw, 5.8rem); line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase; color: #270f03; margin: 0; cursor: default;">Selected Projects</h2>
+            <h2 class="selected-projects-title font-c" style="font-family: 'Anton', Impact, Arial, sans-serif; font-size: clamp(3rem, 7.5vw, 5.8rem); line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase; color: var(--primary); margin: 0; cursor: default;">Selected Projects</h2>
           </div>
         </div>
 
         <ul data-flip="item" role="list" class="flip-list-w list w-list-unstyled">
           <li>
             <div class="flip-card-container">
-
-              <!-- Main Image Box -->
               <div class="flip-item">
                 <div class="flip-project-frame">
-                  <img src="./Project Images/Portfolio Website.png" loading="eager" alt="Portfolio Website" class="flip-project-img">
+                  <div class="flip-project-img">
+                    <div class="proj-showcase-card" style="background: linear-gradient(135deg, #16100c 0%, #2a1810 100%); color: #ffe9cf;">
+                      <div class="proj-showcase-left">
+                        <span class="proj-showcase-kicker" style="color: #ffe600;">01 · Open-Source Audio</span>
+                        <h3 class="proj-showcase-title">Audify</h3>
+                        <p class="proj-showcase-desc">Open-source music player for Android, Android TV, Wear OS, and desktop with lyrics, playlists, and customizable playback controls.</p>
+                        <div class="proj-showcase-tags">
+                          <span class="proj-showcase-tag">Kotlin</span>
+                          <span class="proj-showcase-tag">Jetpack Compose</span>
+                          <span class="proj-showcase-tag">Android / Wear OS</span>
+                        </div>
+                      </div>
+                      <div class="proj-showcase-visual">
+                        <svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="10" y="10" width="90" height="90" rx="20" fill="#270f03" stroke="#ffe600" stroke-width="3"/>
+                          <circle cx="55" cy="55" r="28" fill="#ffe600" stroke="#080808" stroke-width="3"/>
+                          <polygon points="48,41 48,69 71,55" fill="#270f03"/>
+                          <path d="M22 44 V66 M88 40 V70" stroke="#ff5575" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <!-- Right side Blue Visit Site button from behind image -->
-              <a href="https://jishnumondal.vercel.app/" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
-                <span>Visit Site</span>
+              <a href="https://github.com/sachit1751-art/Audify" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
+                <span>View Repo</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
             </div>
           </li>
           <li>
             <div class="flip-card-container">
-
-              <!-- Main Image Box -->
               <div class="flip-item is-2">
                 <div class="flip-project-frame">
-                  <img src="./Project Images/Cafe Website.png" loading="eager" alt="Cafe Website" class="flip-project-img">
+                  <div class="flip-project-img">
+                    <div class="proj-showcase-card" style="background: linear-gradient(135deg, #ffe600 0%, #ffd000 100%); color: #080808;">
+                      <div class="proj-showcase-left">
+                        <span class="proj-showcase-kicker" style="color: #270f03;">02 · Native Android</span>
+                        <h3 class="proj-showcase-title">MoneyPal</h3>
+                        <p class="proj-showcase-desc">Native Android expense and budget tracker featuring recurring payments, custom budget periods, home widgets, and a Wear OS companion.</p>
+                        <div class="proj-showcase-tags">
+                          <span class="proj-showcase-tag">Kotlin</span>
+                          <span class="proj-showcase-tag">Jetpack Compose</span>
+                          <span class="proj-showcase-tag">Room DB</span>
+                        </div>
+                      </div>
+                      <div class="proj-showcase-visual">
+                        <svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="14" y="22" width="82" height="66" rx="14" fill="#fffdf9" stroke="#080808" stroke-width="3.5"/>
+                          <rect x="24" y="34" width="62" height="14" rx="4" fill="#10cd00" stroke="#080808" stroke-width="2.5"/>
+                          <rect x="24" y="56" width="28" height="20" rx="5" fill="#13bce5" stroke="#080808" stroke-width="2.5"/>
+                          <rect x="58" y="56" width="28" height="20" rx="5" fill="#ff5575" stroke="#080808" stroke-width="2.5"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <!-- Right side Blue Visit Site button from behind image -->
-              <a href="https://mochaandmiso.web.app/" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
-                <span>Visit Site</span>
+              <a href="https://github.com/sachit1751-art/MoneyPal" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
+                <span>View Repo</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
             </div>
           </li>
           <li>
             <div class="flip-card-container">
-
-              <!-- Main Image Box -->
               <div class="flip-item is-3">
                 <div class="flip-project-frame">
-                  <img src="./Project Images/Design Studio.png" loading="eager" alt="Design Studio" class="flip-project-img">
+                  <div class="flip-project-img">
+                    <div class="proj-showcase-card" style="background: linear-gradient(135deg, #0d2137 0%, #13bce5 135%); color: #fffdf9;">
+                      <div class="proj-showcase-left">
+                        <span class="proj-showcase-kicker" style="color: #ffe600;">03 · Community Platform</span>
+                        <h3 class="proj-showcase-title">SKY / SKY ROMs</h3>
+                        <p class="proj-showcase-desc">Android custom ROM discovery and community platform built for browsing releases, device builds, and mobile packaging.</p>
+                        <div class="proj-showcase-tags">
+                          <span class="proj-showcase-tag">React</span>
+                          <span class="proj-showcase-tag">TypeScript</span>
+                          <span class="proj-showcase-tag">Supabase</span>
+                          <span class="proj-showcase-tag">Capacitor</span>
+                        </div>
+                      </div>
+                      <div class="proj-showcase-visual">
+                        <svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="28" y="14" width="54" height="82" rx="12" fill="#fffdf9" stroke="#080808" stroke-width="3.5"/>
+                          <rect x="35" y="24" width="40" height="58" rx="6" fill="#13bce5" stroke="#080808" stroke-width="2.5"/>
+                          <path d="M44 50 L55 39 L66 50 M55 39 V66" stroke="#080808" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <!-- Right side Blue Visit Site button from behind image -->
-              <a href="https://echo-design-studio-ex.vercel.app/" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
-                <span>Visit Site</span>
+              <a href="https://github.com/sachit1751-art/SKY-website-v2" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
+                <span>View Repo</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
             </div>
           </li>
           <li>
             <div class="flip-card-container">
-
-              <!-- Main Image Box -->
               <div class="flip-item is-4">
                 <div class="flip-project-frame">
-                  <img src="./Project Images/Photographer Portfolio.png" loading="eager" alt="Photographer Portfolio" class="flip-project-img">
+                  <div class="flip-project-img">
+                    <div class="proj-showcase-card" style="background: linear-gradient(135deg, var(--surface-card) 0%, var(--secondary) 100%); color: var(--primary);">
+                      <div class="proj-showcase-left">
+                        <span class="proj-showcase-kicker" style="color: #ff5575;">04 · Full-Stack Web</span>
+                        <h3 class="proj-showcase-title">PK Road App</h3>
+                        <p class="proj-showcase-desc">Community management platform for Panchkuian Road Railway Colony backed by PostgreSQL schemas, SQL policies, and Edge Functions.</p>
+                        <div class="proj-showcase-tags">
+                          <span class="proj-showcase-tag">React</span>
+                          <span class="proj-showcase-tag">TypeScript</span>
+                          <span class="proj-showcase-tag">PostgreSQL</span>
+                          <span class="proj-showcase-tag">Edge Functions</span>
+                        </div>
+                      </div>
+                      <div class="proj-showcase-visual">
+                        <svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M18 52 L55 20 L92 52 V88 H18 V52 Z" fill="#ffe600" stroke="#080808" stroke-width="3.5" stroke-linejoin="round"/>
+                          <rect x="44" y="58" width="22" height="30" rx="3" fill="#ff5575" stroke="#080808" stroke-width="2.5"/>
+                          <circle cx="55" cy="40" r="7" fill="#13bce5" stroke="#080808" stroke-width="2.5"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <!-- Right side Blue Visit Site button from behind image -->
-              <a href="https://julianvance.vercel.app/" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
-                <span>Visit Site</span>
+              <a href="https://github.com/sachit1751-art/supabase-colony-app" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
+                <span>View Repo</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
             </div>
           </li>
           <li>
             <div class="flip-card-container">
-
-              <!-- Main Image Box -->
               <div class="flip-item is-5">
                 <div class="flip-project-frame">
-                  <img src="./Project Images/Portfolio Design.png" loading="eager" alt="Portfolio Design" class="flip-project-img">
+                  <div class="flip-project-img">
+                    <div class="proj-showcase-card" style="background: linear-gradient(135deg, #1b0f26 0%, #3a194d 100%); color: #fffdf9;">
+                      <div class="proj-showcase-left">
+                        <span class="proj-showcase-kicker" style="color: #10cd00;">05 · AI &amp; MCP Tooling</span>
+                        <h3 class="proj-showcase-title">Chat on Steroids</h3>
+                        <p class="proj-showcase-desc">Local developer tooling for ChatGPT featuring browser integration, Model Context Protocol (MCP) bridges, and multi-agent workflows.</p>
+                        <div class="proj-showcase-tags">
+                          <span class="proj-showcase-tag">TypeScript</span>
+                          <span class="proj-showcase-tag">Node.js</span>
+                          <span class="proj-showcase-tag">MCP / JSON-RPC</span>
+                        </div>
+                      </div>
+                      <div class="proj-showcase-visual">
+                        <svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <circle cx="32" cy="34" r="14" fill="#ffe600" stroke="#080808" stroke-width="3"/>
+                          <circle cx="78" cy="34" r="14" fill="#13bce5" stroke="#080808" stroke-width="3"/>
+                          <circle cx="55" cy="76" r="16" fill="#ff5575" stroke="#080808" stroke-width="3"/>
+                          <path d="M44 40 L66 40 M38 46 L48 63 M72 46 L62 63" stroke="#fffdf9" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <!-- Right side Blue Visit Site button from behind image -->
-              <a href="https://echooo.web.app/" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
-                <span>Visit Site</span>
+              <a href="https://github.com/sachit1751-art/chat-on-steroids" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
+                <span>View Repo</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
             </div>
           </li>
           <li>
             <div class="flip-card-container">
-
-              <!-- Main Image Box -->
               <div class="flip-item is-6">
                 <div class="flip-project-frame">
-                  <img src="./Project Images/ICHHA Brand.png" loading="eager" alt="ICHHA Brand" class="flip-project-img">
+                  <div class="flip-project-img">
+                    <div class="proj-showcase-card" style="background: linear-gradient(135deg, #0b1914 0%, #143628 100%); color: #fffdf9;">
+                      <div class="proj-showcase-left">
+                        <span class="proj-showcase-kicker" style="color: #ffe600;">06 · Developer CLI</span>
+                        <h3 class="proj-showcase-title">Termux Ultimate</h3>
+                        <p class="proj-showcase-desc">One-command Android terminal development environment setup provisioning Python, Node.js, Rust, Go, and daily CLI tools.</p>
+                        <div class="proj-showcase-tags">
+                          <span class="proj-showcase-tag">Shell</span>
+                          <span class="proj-showcase-tag">Python</span>
+                          <span class="proj-showcase-tag">Node.js</span>
+                          <span class="proj-showcase-tag">Rust / Go</span>
+                        </div>
+                      </div>
+                      <div class="proj-showcase-visual">
+                        <svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="12" y="20" width="86" height="70" rx="10" fill="#080808" stroke="#10cd00" stroke-width="3"/>
+                          <path d="M26 46 L40 56 L26 66" stroke="#10cd00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                          <line x1="48" y1="66" x2="72" y2="66" stroke="#ffe600" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <!-- Right side Blue Visit Site button from behind image -->
-              <a href="https://ichha-shakya.web.app/" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
-                <span>Visit Site</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
-            </div>
-          </li>
-          <li>
-            <div class="flip-card-container">
-
-              <!-- Main Image Box -->
-              <div class="flip-item is-7">
-                <div class="flip-project-frame">
-                  <img src="./Project Images/Robin Sebastian.png" loading="eager" alt="Robin Sebastian Portfolio" class="flip-project-img">
-                </div>
-              </div>
-
-              <!-- Right side Blue Visit Site button from behind image -->
-              <a href="https://sencruzo.web.app/" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
-                <span>Visit Site</span>
+              <a href="https://github.com/sachit1751-art/Termux-ultimate" target="_blank" rel="noopener noreferrer" class="flip-visit-btn">
+                <span>View Repo</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
             </div>
           </li>
         </ul>
+
+        <div class="more-projects-wrap">
+          <h3 class="more-projects-title">More Repositories &amp; Builds</h3>
+          <div class="more-projects-grid">
+            <a href="https://github.com/sachit1751-art/sachit-3d-portfolio" target="_blank" rel="noopener noreferrer" class="more-proj-card">
+              <div class="more-proj-head"><span>3D Portfolio</span><span>↗</span></div>
+              <p class="more-proj-desc">Interactive Three.js &amp; WebGL developer portfolio live at sachin-portfoli.vercel.app.</p>
+            </a>
+            <a href="https://github.com/sachit1751-art/innertubex" target="_blank" rel="noopener noreferrer" class="more-proj-card">
+              <div class="more-proj-head"><span>InnerTubeX</span><span>↗</span></div>
+              <p class="more-proj-desc">Kotlin Multiplatform YouTube InnerTube client library.</p>
+            </a>
+            <a href="https://github.com/sachit1751-art/zns-nexuso" target="_blank" rel="noopener noreferrer" class="more-proj-card">
+              <div class="more-proj-head"><span>ZNS Nexus</span><span>↗</span></div>
+              <p class="more-proj-desc">Creative digital agency website with responsive layout and interactions.</p>
+            </a>
+            <a href="https://github.com/sachit1751-art/osinct-app" target="_blank" rel="noopener noreferrer" class="more-proj-card">
+              <div class="more-proj-head"><span>Osinct API Workspace</span><span>↗</span></div>
+              <p class="more-proj-desc">Authenticated API testing and request inspection workspace.</p>
+            </a>
+            <a href="https://github.com/sachit1751-art/leady" target="_blank" rel="noopener noreferrer" class="more-proj-card">
+              <div class="more-proj-head"><span>Nexus Leads</span><span>↗</span></div>
+              <p class="more-proj-desc">Lead management and outreach workflow application.</p>
+            </a>
+          </div>
+        </div>
       </div>
 
       <div class="code-block w-embed w-script">
@@ -2413,13 +3069,11 @@
     <section id="scrolltrigger" data-animate="videogrow" class="sec scrolltrigger-sec">
       <div class="sticky-w">
         <div class="comp video">
-          <div data-videogrow="title" class="font-c size-screen overflow-cut">Career Chronicle</div>
+          <div data-videogrow="title" class="font-c size-screen overflow-cut">Builder Journey</div>
         </div>
         <div class="layer">
           <div data-videogrow="video" class="sky-scroller"><img
-              src="./Gsap X Webflow_files/68013ab170e0a7b7eb1a7ebe_sky.avif" loading="lazy"
-              sizes="(max-width: 1198px) 100vw, 1198px"
-              srcset="https://cdn.prod.website-files.com/67fea42b19018db93e3fe132/68013ab170e0a7b7eb1a7ebe_sky-p-500.avif 500w, https://cdn.prod.website-files.com/67fea42b19018db93e3fe132/68013ab170e0a7b7eb1a7ebe_sky.avif 1198w"
+              src="./Gsap X Webflow_files/68013ab170e0a7b7eb1a7ebe_sky.avif" loading="lazy" decoding="async"
               alt="" class="img-sky"></div>
         </div>
 
@@ -2463,18 +3117,18 @@
                   <svg class="sticker-illus" width="135" height="100" viewBox="0 0 135 100" fill="none">
                     <rect x="56" y="55" width="14" height="42" rx="2" fill="#d97706" stroke="#000000" stroke-width="3.2" />
                     <path d="M 12 18 L 86 18 L 102 36 L 86 54 L 12 54 Z" fill="#ffe600" stroke="#000000" stroke-width="3.5" />
-                    <text x="20" y="32" font-size="11" font-weight="950" fill="#000000" font-family="sans-serif">THE</text>
-                    <text x="18" y="48" font-size="13" font-weight="950" fill="#000000" font-family="sans-serif">BEGINNING</text>
+                    <text x="20" y="32" font-size="11" font-weight="950" fill="#000000" font-family="sans-serif">START</text>
+                    <text x="18" y="48" font-size="13" font-weight="950" fill="#000000" font-family="sans-serif">SHIPPING</text>
                   </svg>
                   <div class="j-card" style="padding: 0.35rem 0.65rem; margin-top: -6px; font-size: 0.78rem; border-radius: 8px;">
-                    Where the journey started.
+                    Learning by building real software.
                   </div>
                 </div>
               </div>
 
-              <!-- 2. SCHOOL / EDUCATION (2023 — 2024) -->
+              <!-- 2. EDUCATION (CBSE CLASS 11) -->
               <div id="m2-school" class="j-milestone" style="left: 13.5%; top: 63%;">
-                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 255px;">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 260px;">
                   <div style="display: flex; align-items: flex-end; gap: 0.5rem; margin-bottom: -8px; z-index: 2;">
                     <svg class="sticker-illus" width="112" height="76" viewBox="0 0 112 76" fill="none">
                       <path d="M 6 70 Q 56 65, 106 70 Z" fill="#22c55e" stroke="#000000" stroke-width="2.5" />
@@ -2491,22 +3145,22 @@
                       <path d="M 56 -3 L 64 0 L 56 3 Z" fill="#ef4444" stroke="#000000" stroke-width="1.5" />
                     </svg>
                     <div style="display: flex; align-items: center;">
-                      <div class="j-badge-yellow" style="transform: rotate(2deg);">2023 — 2024</div>
+                      <div class="j-badge-yellow" style="transform: rotate(2deg);">CBSE · CLASS 11</div>
                     </div>
                   </div>
                   <div class="j-card" style="width: 100%;">
                     <ul class="j-list">
-                      <li>Built my first websites.</li>
-                      <li>Discovered my love for tech.</li>
-                      <li>Started exploring programming.</li>
+                      <li>Student developer in India</li>
+                      <li><strong>Subjects:</strong> PCB + Psychology</li>
+                      <li>Expected Class 12 completion: <strong>2028</strong></li>
                     </ul>
                   </div>
                 </div>
               </div>
 
-              <!-- 3. SECOND EDUCATION / DEVELOPMENT (2024 — 2026) -->
+              <!-- 3. CORE STACK & LANGUAGES -->
               <div id="m3-class12" class="j-milestone" style="left: 37.5%; top: 61%;">
-                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 275px;">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 280px;">
                   <div style="display: flex; align-items: flex-end; gap: 0.5rem; margin-bottom: -6px; z-index: 2;">
                     <svg class="sticker-illus" width="76" height="58" viewBox="0 0 76 58" fill="none">
                       <path d="M 8 44 L 62 38 L 70 48 L 16 54 Z" fill="#06b6d4" stroke="#000000" stroke-width="2.5" />
@@ -2517,23 +3171,22 @@
                       <rect x="21" y="19" width="48" height="5" fill="#ffffff" stroke="#000000" stroke-width="2" />
                     </svg>
                     <div style="display: flex; align-items: center; gap: 6px;">
-                      <div class="j-badge-yellow" style="transform: rotate(-1.5deg);">2024 — 2026</div>
-                      <div class="j-badge-pink">50+ PROJECTS</div>
+                      <div class="j-badge-yellow" style="transform: rotate(-1.5deg);">SHIPPED STACK</div>
+                      <div class="j-badge-pink">FULL-STACK</div>
                     </div>
                   </div>
                   <div class="j-card" style="width: 100%; padding: 0.55rem 0.85rem;">
                     <ul class="j-list" style="gap: 0.22rem; margin-top: 0.2rem;">
-                      <li style="font-size: clamp(0.68rem, 0.78vw, 0.84rem); line-height: 1.25;">Started delivering freelance web development projects to clients.</li>
-                      <li style="font-size: clamp(0.68rem, 0.78vw, 0.84rem); line-height: 1.25;">Successfully delivered 50+ freelance projects.</li>
-                      <li style="font-size: clamp(0.68rem, 0.78vw, 0.84rem); line-height: 1.25;">Started contributing to open-source projects.</li>
-                      <li style="font-size: clamp(0.68rem, 0.78vw, 0.84rem); line-height: 1.25;">Built small personal projects and experiments.</li>
-                      <li style="font-size: clamp(0.68rem, 0.78vw, 0.84rem); line-height: 1.25;">Learned and expanded my full-stack technology stack.</li>
+                      <li style="font-size: clamp(0.68rem, 0.78vw, 0.84rem); line-height: 1.25;"><strong>Languages:</strong> Python, JS/TS, Kotlin, Java, HTML/CSS</li>
+                      <li style="font-size: clamp(0.68rem, 0.78vw, 0.84rem); line-height: 1.25;"><strong>Web:</strong> React, Next.js, Vite, Tailwind, Node.js, Express</li>
+                      <li style="font-size: clamp(0.68rem, 0.78vw, 0.84rem); line-height: 1.25;"><strong>Data:</strong> PostgreSQL, Supabase, SQLite / Room</li>
+                      <li style="font-size: clamp(0.68rem, 0.78vw, 0.84rem); line-height: 1.25;"><strong>Mobile:</strong> Jetpack Compose, Android SDK, Wear OS</li>
                     </ul>
                   </div>
                 </div>
               </div>
 
-              <!-- 4. COLLEGE (MSIT Kolkata, 2024-2028) -->
+              <!-- 4. AI & MCP COURSEWORK -->
               <div id="m4-college" class="j-milestone" style="left: 64%; top: 55%;">
                 <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 295px;">
                   <div style="display: flex; align-items: flex-end; gap: 0.5rem; margin-bottom: -10px; z-index: 2;">
@@ -2551,24 +3204,24 @@
                       <rect x="86" y="48" width="8" height="8" fill="#38bdf8" stroke="#000000" stroke-width="2" />
                     </svg>
                     <div style="display: flex; flex-direction: column; gap: 4px;">
-                      <div class="j-badge-yellow" style="transform: rotate(2deg);">COLLEGE</div>
-                      <div class="j-badge-white" style="font-size: 0.72rem;">B.Tech CSE (IoT) • MSIT, Kolkata</div>
-                      <div class="j-badge-pink" style="align-self: flex-start;">2024 – 2028</div>
+                      <div class="j-badge-yellow" style="transform: rotate(2deg);">AI &amp; MCP</div>
+                      <div class="j-badge-white" style="font-size: 0.72rem;">Anthropic Skill Jar Coursework</div>
+                      <div class="j-badge-pink" style="align-self: flex-start;">COMPLETED</div>
                     </div>
                   </div>
                   <div class="j-card" style="width: 100%;">
                     <ul class="j-list">
-                      <li>Exploring Full-Stack, Cybersecurity & IoT</li>
-                      <li>Building real-world and security-focused projects</li>
-                      <li><strong>CGPA: 7.4 / 10.0</strong></li>
+                      <li>Anthropic Claude API &amp; OpenAI API</li>
+                      <li>Prompt engineering &amp; prompt caching</li>
+                      <li>Model Context Protocol (MCP) &amp; JSON-RPC</li>
                     </ul>
                   </div>
                 </div>
               </div>
 
-              <!-- 5. PROJECTS (Laptop, Vexore, Sage, JobMap) -->
+              <!-- 5. ANDROID & DESKTOP BUILDS -->
               <div id="m5-projects" class="j-milestone" style="left: 20%; top: 38%;">
-                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 290px;">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 295px;">
                   <div style="display: flex; align-items: flex-end; gap: 0.5rem; margin-bottom: -6px; z-index: 2;">
                     <svg class="sticker-illus" width="76" height="60" viewBox="0 0 76 60" fill="none">
                       <rect x="14" y="10" width="46" height="32" rx="3" fill="#0f172a" stroke="#000000" stroke-width="3" />
@@ -2576,21 +3229,21 @@
                       <path d="M 6 42 L 68 42 L 62 52 L 12 52 Z" fill="#e2e8f0" stroke="#000000" stroke-width="3" />
                       <line x1="28" y1="46" x2="46" y2="46" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
                     </svg>
-                    <div class="j-badge-yellow" style="transform: rotate(-2deg);">PROJECTS</div>
+                    <div class="j-badge-yellow" style="transform: rotate(-2deg);">SHIPPED APPS</div>
                   </div>
                   <div class="j-card" style="width: 100%;">
                     <ul class="j-list checks">
-                      <li><span class="check-box">✔</span> <span><strong>Vexore</strong> — SaaS Security Auditor</span></li>
-                      <li><span class="check-box">✔</span> <span><strong>Project SAGE</strong> — AI-Powered EDR</span></li>
-                      <li><span class="check-box">✔</span> <span><strong>KolkataJobMap</strong> — Job Discovery Platform</span></li>
+                      <li><span class="check-box">✔</span> <span><strong>Audify</strong> — Music player (Android, TV, Wear OS)</span></li>
+                      <li><span class="check-box">✔</span> <span><strong>MoneyPal</strong> — Native Kotlin expense tracker</span></li>
+                      <li><span class="check-box">✔</span> <span><strong>InnerTubeX</strong> — Kotlin Multiplatform client</span></li>
                     </ul>
                   </div>
                 </div>
               </div>
 
-              <!-- 6. CREATOR & BUILDER (@echo__builds) -->
+              <!-- 6. WEB & DEVELOPER TOOLING -->
               <div id="m6-creator" class="j-milestone" style="left: 61%; top: 32%;">
-                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 258px;">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 268px;">
                   <div style="display: flex; align-items: flex-end; gap: 0.5rem; margin-bottom: -6px; z-index: 2;">
                     <svg class="sticker-illus" width="66" height="52" viewBox="0 0 66 52" fill="none">
                       <rect x="8" y="14" width="40" height="28" rx="6" fill="#f43f5e" stroke="#000000" stroke-width="3" />
@@ -2599,21 +3252,21 @@
                       <polygon points="26,23 33,28 26,33" fill="#ffffff" />
                       <rect x="14" y="8" width="12" height="6" rx="2" fill="#ffffff" stroke="#000000" stroke-width="2" />
                     </svg>
-                    <div class="j-badge-yellow" style="transform: rotate(2deg);">CREATOR & BUILDER</div>
+                    <div class="j-badge-yellow" style="transform: rotate(2deg);">WEB &amp; DEVTOOLS</div>
                   </div>
                   <div class="j-card" style="width: 100%;">
                     <ul class="j-list">
-                      <li><strong>@echo__builds</strong> (5.5K+ followers)</li>
-                      <li>Share tech, security & AI content</li>
-                      <li>Freelance web development</li>
+                      <li><strong>PK Road App</strong> — Community platform (Supabase)</li>
+                      <li><strong>SKY ROMs</strong> — Custom ROM discovery hub</li>
+                      <li><strong>Chat on Steroids</strong> &amp; <strong>Termux Ultimate</strong></li>
                     </ul>
                   </div>
                 </div>
               </div>
 
-              <!-- 7. STARTUP JOURNEY (Vexore) -->
+              <!-- 7. ENGINEERING PHILOSOPHY -->
               <div id="m7-startup" class="j-milestone" style="left: 31%; top: 16%;">
-                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 275px;">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 285px;">
                   <div style="display: flex; align-items: flex-end; gap: 0.5rem; margin-bottom: -8px; z-index: 2;">
                     <svg class="sticker-illus" width="76" height="76" viewBox="0 0 76 76" fill="none">
                       <path d="M 22 52 Q 10 65, 18 72 Q 28 66, 32 58 Z" fill="#f59e0b" stroke="#000000" stroke-width="2" />
@@ -2625,20 +3278,20 @@
                       <path d="M 40 64 L 46 72 L 48 64 Z" fill="#ef4444" stroke="#000000" stroke-width="2" />
                     </svg>
                     <div style="display: flex; align-items: center; gap: 4px;">
-                      <div class="j-badge-yellow" style="transform: rotate(-1.5deg);">STARTUP JOURNEY</div>
-                      <div class="j-badge-pink">Vexore</div>
+                      <div class="j-badge-yellow" style="transform: rotate(-1.5deg);">PRINCIPLES</div>
+                      <div class="j-badge-pink">DESIGN FIRST</div>
                     </div>
                   </div>
                   <div class="j-card" style="width: 100%;">
                     <ul class="j-list checks">
-                      <li><span class="check-box dark">✔</span> <span>Building a security product for AI-built apps</span></li>
-                      <li><span class="check-box dark">✔</span> <span>Automating vulnerability checks, RLS audits & pen-testing</span></li>
+                      <li><span class="check-box dark">✔</span> <span>Keep systems simple, readable, and maintainable</span></li>
+                      <li><span class="check-box dark">✔</span> <span>Prioritize usability, accessibility, and working code</span></li>
                     </ul>
                   </div>
                 </div>
               </div>
 
-              <!-- 8. FUTURE VISION (Binoculars) -->
+              <!-- 8. NEXT FOCUS -->
               <div id="m8-future" class="j-milestone" style="left: 64%; top: 7%;">
                 <div style="display: flex; flex-direction: column; align-items: flex-start; max-width: 300px;">
                   <div style="display: flex; align-items: flex-end; gap: 0.5rem; margin-bottom: -6px; z-index: 2;">
@@ -2651,14 +3304,14 @@
                       <circle cx="52" cy="21" r="3" fill="#ffffff" />
                       <rect x="30" y="20" width="14" height="8" rx="2" fill="#1e293b" stroke="#000000" stroke-width="2" />
                     </svg>
-                    <div class="j-badge-yellow" style="transform: rotate(1.5deg);">FUTURE VISION</div>
+                    <div class="j-badge-yellow" style="transform: rotate(1.5deg);">WHAT'S NEXT</div>
                   </div>
                   <div class="j-card" style="width: 100%;">
                     <ul class="j-list checks">
-                      <li><span class="check-box green">✔</span> <span>Build Vexore into a global security platform</span></li>
-                      <li><span class="check-box green">✔</span> <span>Work in Application Security (AppSec)</span></li>
-                      <li><span class="check-box green">✔</span> <span>Contribute to open-source & security research</span></li>
-                      <li><span class="check-box green">✔</span> <span>Build products that make the web safer</span></li>
+                      <li><span class="check-box green">✔</span> <span>Ship open-source Android &amp; web tools</span></li>
+                      <li><span class="check-box green">✔</span> <span>Deepen MCP, agent workflows &amp; context engineering</span></li>
+                      <li><span class="check-box green">✔</span> <span>Explore Three.js, WebGL &amp; interactive motion</span></li>
+                      <li><span class="check-box green">✔</span> <span>Grow through hands-on software engineering</span></li>
                     </ul>
                   </div>
                 </div>
@@ -3032,9 +3685,9 @@
         .services-title-card {
           position: relative;
           z-index: 2;
-          background: #FFFDF9;
-          border: 3.5px solid #080808;
-          box-shadow: 6px 6px 0px #080808;
+          background: var(--surface-card);
+          border: 3.5px solid var(--border-ink);
+          box-shadow: 6px 6px 0px var(--shadow-ink);
           border-radius: 20px;
           padding: 8px 48px;
         }
@@ -3045,7 +3698,7 @@
           font-size: clamp(48px, 5.5vw, 84px);
           line-height: 1.05;
           letter-spacing: 0.03em;
-          color: #080808;
+          color: var(--text-main);
           text-transform: uppercase;
           display: flex;
           align-items: center;
@@ -3185,15 +3838,15 @@
 
         /* SERVICE CARD STYLING */
         .service-card {
-          background: #FFFDF9;
-          border: 3.5px solid #080808;
-          box-shadow: 6px 6px 0px #080808;
+          background: var(--surface-card);
+          border: 3.5px solid var(--border-ink);
+          box-shadow: 6px 6px 0px var(--shadow-ink);
           border-radius: 20px;
           padding: 18px 18px 20px 16px;
           display: flex;
           align-items: center;
           gap: 16px;
-          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease;
           cursor: default;
           will-change: transform, opacity;
           position: relative;
@@ -3202,7 +3855,7 @@
 
         .service-card:hover {
           transform: translate(-4px, -4px);
-          box-shadow: 9px 9px 0px #080808;
+          box-shadow: 9px 9px 0px var(--shadow-ink);
         }
 
         .service-icon-box {
@@ -3243,7 +3896,7 @@
           font-size: clamp(12px, 0.94vw, 13px);
           font-weight: 600;
           line-height: 1.4;
-          color: #080808;
+          color: var(--text-main);
           margin: 0;
         }
 
@@ -3296,7 +3949,7 @@
         
         <!-- BACKGROUND EXPANDING FRAME -->
         <div class="services-bg-frame">
-          <img src="./Project Images/grid-waves-bg.jpg" alt="Services Background" class="services-bg-img">
+          <img src="./Project Images/grid-waves-bg.jpg" alt="Services Background" class="services-bg-img" loading="lazy" decoding="async">
         </div>
 
         <!-- OVERLAY OF SERVICES ELEMENTS -->
@@ -3330,15 +3983,15 @@
                 </svg>
               </div>
 
-              <!-- Center Heading: MY SERVICES ↗ -->
+              <!-- Center Heading: CORE FOCUS ↗ -->
               <div class="services-heading-center">
                 
                 <!-- MY badge -->
                 <div class="my-badge">
-                  <span>MY</span>
+                  <span>CORE</span>
                 </div>
 
-                <!-- SERVICES ↗ Card with Coral Shadow Layer -->
+                <!-- FOCUS ↗ Card with Coral Shadow Layer -->
                 <div class="services-title-wrap">
                   <div class="services-title-coral-backing"></div>
                   
@@ -3353,14 +4006,14 @@
                   </div>
 
                   <div class="services-title-card">
-                    <h2>SERVICES <span class="services-arrow-icon">↗</span></h2>
+                    <h2>FOCUS <span class="services-arrow-icon">↗</span></h2>
                   </div>
                 </div>
 
-                <!-- WHAT I CAN DO FOR YOU Banner -->
+                <!-- WHAT I BUILD Banner -->
                 <div class="sub-banner-container">
                   <div class="services-sub-banner">
-                    <span>What I can do for you</span>
+                    <span>What I build &amp; ship</span>
                   </div>
                   <div class="banner-accents">
                     <div class="banner-dash-1"></div>
@@ -3399,76 +4052,64 @@
               <!-- ROW 1 -->
               <div class="services-row-top">
                 
-                <!-- CARD 1: Website Development -->
+                <!-- CARD 1: Full-Stack Web Apps -->
                 <div class="service-card" data-card="1">
                   <div class="service-icon-box">
                     <svg width="84" height="74" viewBox="0 0 84 74" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <!-- Comic Rays (Coral) -->
                       <ellipse cx="22" cy="11" rx="2.8" ry="7" transform="rotate(-35 22 11)" fill="#FF5575" stroke="#080808" stroke-width="2"/>
                       <ellipse cx="35" cy="7" rx="2.8" ry="7" transform="rotate(-5 35 7)" fill="#FF5575" stroke="#080808" stroke-width="2"/>
                       <ellipse cx="48" cy="9" rx="2.8" ry="7" transform="rotate(25 48 9)" fill="#FF5575" stroke="#080808" stroke-width="2"/>
-                      <!-- Laptop -->
                       <rect x="12" y="18" width="60" height="40" rx="7" fill="#FFFDF9" stroke="#080808" stroke-width="2.8"/>
                       <rect x="18" y="23" width="48" height="30" rx="5" fill="#13BCE5" stroke="#080808" stroke-width="2"/>
-                      <!-- </> in White -->
                       <path d="M34 33 L28 38 L34 43" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                       <path d="M39 45 L44 31" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
                       <path d="M49 33 L55 38 L49 43" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                      <!-- Base -->
                       <path d="M6 58 L78 58 L72 68 L12 68 Z" fill="#FFFDF9" stroke="#080808" stroke-width="2.8" stroke-linejoin="round"/>
                     </svg>
                   </div>
                   <div class="service-content-box">
-                    <div class="service-title-pill">Website Development</div>
-                    <p class="service-desc">Build modern, responsive, and high-performance websites tailored to your brand and goals.</p>
+                    <div class="service-title-pill">Full-Stack Web Apps</div>
+                    <p class="service-desc">React, Next.js, TypeScript, Node.js, Express, PostgreSQL, and Supabase apps focused on clean, working workflows.</p>
                   </div>
                 </div>
 
-                <!-- CARD 2: Full-Stack Development -->
+                <!-- CARD 2: Native Android & Wear OS -->
                 <div class="service-card" data-card="2">
                   <div class="service-icon-box">
                     <svg width="84" height="74" viewBox="0 0 84 74" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <!-- Comic Rays (Yellow) -->
                       <ellipse cx="26" cy="11" rx="2.8" ry="7" transform="rotate(-30 26 11)" fill="#FFE500" stroke="#080808" stroke-width="2"/>
                       <ellipse cx="42" cy="7" rx="2.8" ry="7" fill="#FFE500" stroke="#080808" stroke-width="2"/>
                       <ellipse cx="58" cy="11" rx="2.8" ry="7" transform="rotate(30 58 11)" fill="#FFE500" stroke="#080808" stroke-width="2"/>
-                      <!-- Bottom Layer (Coral) -->
                       <path d="M42 46 L70 57 L42 68 L14 57 Z" fill="#FF5575" stroke="#080808" stroke-width="2.6" stroke-linejoin="round"/>
-                      <!-- Middle Layer (Yellow) -->
                       <path d="M42 33 L70 44 L42 55 L14 44 Z" fill="#FFE500" stroke="#080808" stroke-width="2.6" stroke-linejoin="round"/>
-                      <!-- Top Layer (Cyan) -->
                       <path d="M42 20 L70 31 L42 42 L14 31 Z" fill="#13BCE5" stroke="#080808" stroke-width="2.6" stroke-linejoin="round"/>
                     </svg>
                   </div>
                   <div class="service-content-box">
-                    <div class="service-title-pill">Full-Stack Development</div>
-                    <p class="service-desc">End-to-end web applications with robust frontend, scalable backend, and real-world functionality.</p>
+                    <div class="service-title-pill">Native Android &amp; Wear OS</div>
+                    <p class="service-desc">Kotlin, Jetpack Compose, Room / SQLite, Android TV, Wear OS companions, and Capacitor-packaged apps.</p>
                   </div>
                 </div>
 
-                <!-- CARD 3: E-Commerce Solution -->
+                <!-- CARD 3: AI & MCP Tooling -->
                 <div class="service-card" data-card="3">
                   <div class="service-icon-box">
                     <svg width="84" height="74" viewBox="0 0 84 74" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <!-- Comic Rays (Coral) -->
                       <ellipse cx="26" cy="11" rx="2.8" ry="7" transform="rotate(-30 26 11)" fill="#FF5575" stroke="#080808" stroke-width="2"/>
                       <ellipse cx="40" cy="7" rx="2.8" ry="7" fill="#FF5575" stroke="#080808" stroke-width="2"/>
                       <ellipse cx="54" cy="11" rx="2.8" ry="7" transform="rotate(30 54 11)" fill="#FF5575" stroke="#080808" stroke-width="2"/>
-                      <!-- Shopping Cart Handle & Frame -->
-                      <path d="M11 22 L22 22 L31 48 L68 48 L75 29 L25 29" stroke="#080808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                      <!-- Yellow Basket Infill & Grid -->
-                      <path d="M25 29 L75 29 L68 48 L31 48 Z" fill="#FFE500" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
-                      <line x1="41" y1="29" x2="38" y2="48" stroke="#080808" stroke-width="2.2"/>
-                      <line x1="56" y1="29" x2="54" y2="48" stroke="#080808" stroke-width="2.2"/>
-                      <line x1="28" y1="38.5" x2="72" y2="38.5" stroke="#080808" stroke-width="2.2"/>
-                      <!-- Wheels -->
-                      <circle cx="36" cy="57" r="5" fill="#FF5575" stroke="#080808" stroke-width="2.4"/>
-                      <circle cx="62" cy="57" r="5" fill="#FF5575" stroke="#080808" stroke-width="2.4"/>
+                      <circle cx="24" cy="40" r="10" fill="#FFE500" stroke="#080808" stroke-width="2.6"/>
+                      <circle cx="60" cy="40" r="10" fill="#13BCE5" stroke="#080808" stroke-width="2.6"/>
+                      <circle cx="42" cy="28" r="10" fill="#FF5575" stroke="#080808" stroke-width="2.6"/>
+                      <line x1="32" y1="35" x2="36" y2="32" stroke="#080808" stroke-width="2.5"/>
+                      <line x1="52" y1="35" x2="48" y2="32" stroke="#080808" stroke-width="2.5"/>
+                      <line x1="34" y1="40" x2="50" y2="40" stroke="#080808" stroke-width="2.5"/>
+                      <rect x="24" y="54" width="36" height="10" rx="4" fill="#FFFDF9" stroke="#080808" stroke-width="2.4"/>
                     </svg>
                   </div>
                   <div class="service-content-box">
-                    <div class="service-title-pill">E-Commerce Solution</div>
-                    <p class="service-desc">Custom and scalable e-commerce websites with secure payments, product management, and smooth user experience.</p>
+                    <div class="service-title-pill">AI &amp; MCP Tooling</div>
+                    <p class="service-desc">Claude API, OpenAI API, prompt engineering, prompt caching, Model Context Protocol (MCP), JSON-RPC, and context injection.</p>
                   </div>
                 </div>
 
@@ -3477,45 +4118,38 @@
               <!-- ROW 2 (Centered 2 cards) -->
               <div class="services-row-bottom">
                 
-                <!-- CARD 4: UI/UX & Frontend Design -->
+                <!-- CARD 4: 3D & Interactive Web -->
                 <div class="service-card" data-card="4">
                   <div class="service-icon-box">
                     <svg width="84" height="74" viewBox="0 0 84 74" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <!-- Bezier Arc Guide -->
                       <path d="M18 50 C22 20, 62 20, 66 50" stroke="#080808" stroke-width="2.4" stroke-dasharray="3.5 3.5" fill="none"/>
-                      <!-- Anchor Points -->
                       <rect x="12" y="44" width="10" height="10" rx="2" fill="#FFE500" stroke="#080808" stroke-width="2.2"/>
                       <rect x="62" y="44" width="10" height="10" rx="2" fill="#FFE500" stroke="#080808" stroke-width="2.2"/>
                       <rect x="37" y="17" width="10" height="10" rx="2" fill="#FFE500" stroke="#080808" stroke-width="2.2"/>
-                      <!-- Vector Pen Tool -->
                       <path d="M42 30 L54 52 L42 65 L30 52 Z" fill="#FFE500" stroke="#080808" stroke-width="2.6" stroke-linejoin="round"/>
                       <path d="M42 52 L42 65" stroke="#080808" stroke-width="2.2"/>
-                      <!-- Pen Tip (Cyan) -->
                       <polygon points="42,65 38,71 46,71" fill="#13BCE5" stroke="#080808" stroke-width="2"/>
                       <circle cx="42" cy="47" r="3.2" fill="#080808"/>
                     </svg>
                   </div>
                   <div class="service-content-box">
-                    <div class="service-title-pill">UI/UX & Frontend Design</div>
-                    <p class="service-desc">Designing clean, user-friendly interfaces and building modern, responsive frontends that deliver great experiences.</p>
+                    <div class="service-title-pill">3D &amp; Interactive Web</div>
+                    <p class="service-desc">Three.js, WebGL, GSAP motion systems, and Canvas interfaces built with usability and accessibility first.</p>
                   </div>
                 </div>
 
-                <!-- CARD 5: Maintenance & Support -->
+                <!-- CARD 5: Developer & CLI Workflows -->
                 <div class="service-card" data-card="5">
                   <div class="service-icon-box">
                     <svg width="84" height="74" viewBox="0 0 84 74" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <!-- Comic Rays (Coral) -->
                       <ellipse cx="26" cy="13" rx="2.8" ry="7" transform="rotate(-30 26 13)" fill="#FF5575" stroke="#080808" stroke-width="2"/>
                       <ellipse cx="40" cy="9" rx="2.8" ry="7" fill="#FF5575" stroke="#080808" stroke-width="2"/>
                       <ellipse cx="54" cy="13" rx="2.8" ry="7" transform="rotate(30 54 13)" fill="#FF5575" stroke="#080808" stroke-width="2"/>
-                      <!-- Browser Window -->
                       <rect x="12" y="20" width="58" height="44" rx="7" fill="#FFFDF9" stroke="#080808" stroke-width="2.6"/>
                       <path d="M12 28 C12 23 16 20 20 20 L62 20 C66 20 70 23 70 28 L70 32 L12 32 Z" fill="#13BCE5" stroke="#080808" stroke-width="2.2"/>
                       <circle cx="19" cy="26" r="2" fill="#FFFDF9"/>
                       <circle cx="26" cy="26" r="2" fill="#FFFDF9"/>
                       <circle cx="33" cy="26" r="2" fill="#FFFDF9"/>
-                      <!-- Gear in Foreground -->
                       <g transform="translate(40, 32)">
                         <path d="M17 6 L20 6 L21 9 L24 10 L27 8 L29 10 L28 13 L30 15 L33 16 L33 18 L30 19 L28 22 L29 25 L27 26 L24 25 L21 27 L20 30 L17 30 L16 27 L13 25 L10 26 L8 25 L10 22 L8 19 L5 18 L5 16 L8 15 L10 13 L8 10 L10 8 L13 10 L16 9 Z" fill="#FFE500" stroke="#080808" stroke-width="2.2" stroke-linejoin="round"/>
                         <circle cx="19" cy="18" r="5.5" fill="#FFFDF9" stroke="#080808" stroke-width="2.2"/>
@@ -3523,8 +4157,8 @@
                     </svg>
                   </div>
                   <div class="service-content-box">
-                    <div class="service-title-pill">Maintenance & Support</div>
-                    <p class="service-desc">Keep your website secure, updated, and running smoothly with reliable, ongoing support.</p>
+                    <div class="service-title-pill">Developer &amp; CLI Workflows</div>
+                    <p class="service-desc">Automation scripts, REST API tooling, Linux &amp; Android terminal environments, Git, and Vercel deployments.</p>
                   </div>
                 </div>
 
@@ -3723,7 +4357,7 @@
 
   <!-- Section Heading -->
   <div class="contact-header-wrap" style="text-align: center; margin-bottom: 2.2rem; position: relative; z-index: 2;">
-    <h2 style="font-family: 'Anton', Impact, Arial, sans-serif; font-size: clamp(2.4rem, 5.5vw, 4.2rem); letter-spacing: 0.03em; text-transform: uppercase; color: #270f03; line-height: 1.05; margin: 0;">
+    <h2 style="font-family: 'Anton', Impact, Arial, sans-serif; font-size: clamp(2.4rem, 5.5vw, 4.2rem); letter-spacing: 0.03em; text-transform: uppercase; color: var(--primary); line-height: 1.05; margin: 0;">
       GET IN TOUCH
     </h2>
   </div>
@@ -3756,97 +4390,94 @@
         </div>
       </div>
 
-      <!-- 4 SOCIAL MEDIA CARDS -->
+      <!-- 4 VERIFIED CONTACT & PROFILE CARDS -->
       <div class="social-cards-list" style="display: flex; flex-direction: column; gap: 13px;">
         
-        <!-- CARD 1: INSTAGRAM -->
-        <a href="https://instagram.com/echo__builds" target="_blank" rel="noopener noreferrer" class="social-neo-card" style="transform: rotate(-1.5deg); text-decoration: none;">
-          <div class="social-card-inner" style="background: #FFF9EF; border: 2.5px solid #080808; box-shadow: 4px 4px 0px #080808; border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+        <!-- CARD 1: EMAIL -->
+        <a href="mailto:sachit1751@gmail.com" class="social-neo-card" style="transform: rotate(-1.5deg); text-decoration: none;">
+          <div class="social-card-inner" style="background: var(--surface-elevated); border: 2.5px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
             <div style="display: flex; align-items: center; gap: 12px;">
-              <!-- Instagram Icon -->
-              <div style="width: 42px; height: 42px; border-radius: 11px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              <div style="width: 42px; height: 42px; border-radius: 11px; background: #FF5555; border: 2px solid #080808; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M22 6l-10 7L2 6"></path>
                 </svg>
               </div>
               <div>
-                <div style="font-family: 'Work Sans', sans-serif; font-size: 15px; font-weight: 800; color: #080808; line-height: 1.2;">Instagram</div>
-                <div style="font-family: 'Work Sans', sans-serif; font-size: 12px; color: rgba(8, 8, 8, 0.65); line-height: 1.2;">@echo__builds</div>
+                <div style="font-family: 'Work Sans', sans-serif; font-size: 15px; font-weight: 800; color: var(--text-main); line-height: 1.2;">Email</div>
+                <div style="font-family: 'Work Sans', sans-serif; font-size: 12px; color: var(--text-muted); line-height: 1.2;">sachit1751@gmail.com</div>
               </div>
             </div>
-            <svg class="social-arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            <svg class="social-arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-main); transition: transform 0.2s;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </div>
         </a>
 
-        <!-- CARD 2: X (TWITTER) -->
-        <a href="https://x.com/jishnu09_siuu" target="_blank" rel="noopener noreferrer" class="social-neo-card" style="transform: rotate(1deg); text-decoration: none;">
-          <div class="social-card-inner" style="background: #FFF9EF; border: 2.5px solid #080808; box-shadow: 4px 4px 0px #080808; border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+        <!-- CARD 2: GITHUB -->
+        <a href="https://github.com/sachit1751-art" target="_blank" rel="noopener noreferrer" class="social-neo-card" style="transform: rotate(1deg); text-decoration: none;">
+          <div class="social-card-inner" style="background: var(--surface-elevated); border: 2.5px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
             <div style="display: flex; align-items: center; gap: 12px;">
-              <!-- X Logo -->
-              <div style="width: 42px; height: 42px; border-radius: 11px; background: #080808; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-              </div>
-              <div>
-                <div style="font-family: 'Work Sans', sans-serif; font-size: 15px; font-weight: 800; color: #080808; line-height: 1.2;">X (Twitter)</div>
-                <div style="font-family: 'Work Sans', sans-serif; font-size: 12px; color: rgba(8, 8, 8, 0.65); line-height: 1.2;">@jishnu09_siuu</div>
-              </div>
-            </div>
-            <svg class="social-arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </div>
-        </a>
-
-        <!-- CARD 3: LINKEDIN -->
-        <a href="https://linkedin.com/in/jishnu-mondal" target="_blank" rel="noopener noreferrer" class="social-neo-card" style="transform: rotate(-1deg); text-decoration: none;">
-          <div class="social-card-inner" style="background: #FFF9EF; border: 2.5px solid #080808; box-shadow: 4px 4px 0px #080808; border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <!-- LinkedIn Logo -->
-              <div style="width: 42px; height: 42px; border-radius: 11px; background: #0A66C2; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
-              </div>
-              <div>
-                <div style="font-family: 'Work Sans', sans-serif; font-size: 15px; font-weight: 800; color: #080808; line-height: 1.2;">LinkedIn</div>
-                <div style="font-family: 'Work Sans', sans-serif; font-size: 12px; color: rgba(8, 8, 8, 0.65); line-height: 1.2;">/in/jishnu-mondal</div>
-              </div>
-            </div>
-            <svg class="social-arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </div>
-        </a>
-
-        <!-- CARD 4: GITHUB -->
-        <a href="https://github.com/Jishnu09-siuu" target="_blank" rel="noopener noreferrer" class="social-neo-card" style="transform: rotate(1.5deg); text-decoration: none;">
-          <div class="social-card-inner" style="background: #FFF9EF; border: 2.5px solid #080808; box-shadow: 4px 4px 0px #080808; border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <!-- GitHub Logo -->
               <div style="width: 42px; height: 42px; border-radius: 11px; background: #080808; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                 <svg width="23" height="23" viewBox="0 0 24 24" fill="#ffffff">
                   <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
                 </svg>
               </div>
               <div>
-                <div style="font-family: 'Work Sans', sans-serif; font-size: 15px; font-weight: 800; color: #080808; line-height: 1.2;">GitHub</div>
-                <div style="font-family: 'Work Sans', sans-serif; font-size: 12px; color: rgba(8, 8, 8, 0.65); line-height: 1.2;">/Jishnu09-siuu</div>
+                <div style="font-family: 'Work Sans', sans-serif; font-size: 15px; font-weight: 800; color: var(--text-main); line-height: 1.2;">GitHub</div>
+                <div style="font-family: 'Work Sans', sans-serif; font-size: 12px; color: var(--text-muted); line-height: 1.2;">/sachit1751-art</div>
               </div>
             </div>
-            <svg class="social-arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            <svg class="social-arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-main); transition: transform 0.2s;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </div>
+        </a>
+
+        <!-- CARD 3: LINKEDIN -->
+        <a href="https://www.linkedin.com/in/sachit1751" target="_blank" rel="noopener noreferrer" class="social-neo-card" style="transform: rotate(-1deg); text-decoration: none;">
+          <div class="social-card-inner" style="background: var(--surface-elevated); border: 2.5px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 42px; height: 42px; border-radius: 11px; background: #0A66C2; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-family: 'Work Sans', sans-serif; font-size: 15px; font-weight: 800; color: var(--text-main); line-height: 1.2;">LinkedIn</div>
+                <div style="font-family: 'Work Sans', sans-serif; font-size: 12px; color: var(--text-muted); line-height: 1.2;">/in/sachit1751</div>
+              </div>
+            </div>
+            <svg class="social-arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-main); transition: transform 0.2s;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </div>
+        </a>
+
+        <!-- CARD 4: 3D PORTFOLIO -->
+        <a href="https://sachin-portfoli.vercel.app/" target="_blank" rel="noopener noreferrer" class="social-neo-card" style="transform: rotate(1.5deg); text-decoration: none;">
+          <div class="social-card-inner" style="background: var(--surface-elevated); border: 2.5px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 42px; height: 42px; border-radius: 11px; background: #13BCE5; border: 2px solid #080808; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <div>
+                <div style="font-family: 'Work Sans', sans-serif; font-size: 15px; font-weight: 800; color: var(--text-main); line-height: 1.2;">3D Portfolio</div>
+                <div style="font-family: 'Work Sans', sans-serif; font-size: 12px; color: var(--text-muted); line-height: 1.2;">sachin-portfoli.vercel.app</div>
+              </div>
+            </div>
+            <svg class="social-arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-main); transition: transform 0.2s;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </div>
         </a>
 
       </div>
     </div>
 
-    <!-- CENTER COLUMN: PROTECTED CONTACT FORM (100% UNTOUCHED) -->
+    <!-- CENTER COLUMN: CONTACT FORM WITH MASCOT EYE TRACKING -->
     <div class="contact-col-center" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start;">
-<div class="cloud-watch-card" style="width: 100%; max-width: 440px; background: var(--secondary, #ffe9cf); border: none; box-shadow: none; padding: 1.5rem 1rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+      <div class="cloud-watch-card" style="width: 100%; max-width: 440px; background: var(--secondary, #ffe9cf); border: none; box-shadow: none; padding: 1.5rem 1rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
         
         <!-- Cartoon Face Container -->
         <div class="cartoon-face-wrap" style="position: relative; width: 280px; height: 160px; border-radius: 12px; overflow: hidden; background: transparent;">
-          <img src="./Project Images/cartoon-face.jpg" alt="cartoon" style="width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: multiply;" onerror="this.src='https://cdn.21st.dev/assets/mirror/2e/2e429af66b2ad5c13c11326bead739b6e7746470c7af7ac4fd7892d0190b4ab8.jpg'" />
+          <img src="./Project Images/cartoon-face.jpg" alt="Mascot" loading="lazy" decoding="async" width="280" height="160" style="width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: multiply;" />
 
           <!-- Left Eye -->
           <div class="cartoon-eye cartoon-eye-left" style="position: absolute; top: 60px; left: 80px; width: 28px; height: 40px; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; border-radius: 50% / 60%; background-color: white; transition: all 0.15s ease;">
@@ -3860,28 +4491,29 @@
         </div>
 
         <!-- Form Elements -->
-        <form id="cloud-watch-contact-form" style="width: 100%; display: flex; flex-direction: column; gap: 1.15rem; margin: 0;" onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent.');">
+        <form id="cloud-watch-contact-form" style="width: 100%; display: flex; flex-direction: column; gap: 1.05rem; margin: 0;">
           <div style="display: flex; flex-direction: column;">
-            <label style="font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 700; color: #270f03; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Name</label>
-            <input type="text" name="name" required placeholder="Your Name" class="cw-input" style="width: 100%; padding: 12px 14px; background: rgba(255, 255, 255, 0.75); border: 1.5px solid rgba(39, 15, 3, 0.28); border-radius: 10px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: #270f03; outline: none; transition: all 0.2s ease; box-sizing: border-box;" />
+            <label style="font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Name</label>
+            <input type="text" name="name" required placeholder="Your Name" class="cw-input" style="width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1.5px solid var(--input-border); border-radius: 10px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: var(--primary); outline: none; transition: all 0.2s ease; box-sizing: border-box;" />
           </div>
 
           <div style="display: flex; flex-direction: column;">
-            <label style="font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 700; color: #270f03; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Email</label>
-            <input type="email" name="email" required placeholder="Your Email" class="cw-input" style="width: 100%; padding: 12px 14px; background: rgba(255, 255, 255, 0.75); border: 1.5px solid rgba(39, 15, 3, 0.28); border-radius: 10px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: #270f03; outline: none; transition: all 0.2s ease; box-sizing: border-box;" />
+            <label style="font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Email</label>
+            <input type="email" name="email" required placeholder="you@example.com" class="cw-input" style="width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1.5px solid var(--input-border); border-radius: 10px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: var(--primary); outline: none; transition: all 0.2s ease; box-sizing: border-box;" />
           </div>
 
           <div style="display: flex; flex-direction: column;">
-            <label style="font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 700; color: #270f03; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Username</label>
-            <input type="text" name="username" placeholder="Username" class="cw-input" style="width: 100%; padding: 12px 14px; background: rgba(255, 255, 255, 0.75); border: 1.5px solid rgba(39, 15, 3, 0.28); border-radius: 10px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: #270f03; outline: none; transition: all 0.2s ease; box-sizing: border-box;" />
+            <label style="font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Topic</label>
+            <input type="text" name="topic" placeholder="Open-source, Android, AI / MCP..." class="cw-input" style="width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1.5px solid var(--input-border); border-radius: 10px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: var(--primary); outline: none; transition: all 0.2s ease; box-sizing: border-box;" />
           </div>
 
           <div style="display: flex; flex-direction: column;">
-            <label style="font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 700; color: #270f03; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Password</label>
-            <input type="password" id="cw-password-input" name="password" placeholder="Password" class="cw-input" style="width: 100%; padding: 12px 14px; background: rgba(255, 255, 255, 0.75); border: 1.5px solid rgba(39, 15, 3, 0.28); border-radius: 10px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: #270f03; outline: none; transition: all 0.2s ease; box-sizing: border-box;" />
+            <label style="font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Message</label>
+            <textarea id="cw-message-input" name="message" required rows="3" placeholder="Write your message..." class="cw-input" style="width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1.5px solid var(--input-border); border-radius: 10px; font-family: 'Work Sans', sans-serif; font-size: 14px; color: var(--primary); outline: none; transition: all 0.2s ease; box-sizing: border-box; resize: vertical;"></textarea>
           </div>
 
-          <button type="submit" class="cw-submit-btn" style="margin-top: 0.5rem; width: 100%; padding: 13px 22px; background-color: #270f03; color: #ffffff; border: 2px solid #270f03; border-radius: 999px; font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 12px rgba(39, 15, 3, 0.15);">Submit</button>
+          <button type="submit" class="cw-submit-btn" style="margin-top: 0.4rem; width: 100%; padding: 13px 22px; background-color: var(--primary); color: var(--secondary); border: 2px solid var(--primary); border-radius: 999px; font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 12px rgba(39, 15, 3, 0.15);">Send via Email</button>
+          <div id="cw-form-feedback" role="status" aria-live="polite" style="display: none; padding: 10px 14px; border-radius: 10px; border: 2px solid #080808; background: #ffe600; color: #080808; font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 700; text-align: center;"></div>
         </form>
       </div>
     </div>
@@ -3889,11 +4521,11 @@
     <!-- RIGHT SIDE: COLLABORATION SECTION & RETRO COMPUTER -->
     <div class="contact-col-right" style="display: flex; flex-direction: column; gap: 20px; align-items: center;">
       
-      <!-- HAVE A PROJECT IN MIND? Banner with Rays -->
+      <!-- WANT TO BUILD TOGETHER? Banner with Rays -->
       <div class="project-banner-wrap" style="position: relative; width: 100%; transform: rotate(3deg); transform-origin: center;">
         <div style="background: #FF5555; border: 3px solid #080808; box-shadow: 5px 5px 0px #080808; border-radius: 14px; padding: 14px 18px;">
           <h2 style="font-family: 'Anton', sans-serif; font-size: clamp(26px, 2.3vw, 32px); line-height: 0.95; letter-spacing: 0.02em; color: #080808; text-transform: uppercase; margin: 0;">
-            HAVE A<br>PROJECT<br>IN MIND? <span style="display: inline-block; font-size: 0.9em; transform: translate(2px, -2px);">↗</span>
+            WANT TO<br>BUILD<br>TOGETHER? <span style="display: inline-block; font-size: 0.9em; transform: translate(2px, -2px);">↗</span>
           </h2>
         </div>
 
@@ -3908,14 +4540,14 @@
 
       <!-- COLLABORATION HIGHLIGHTS PANEL -->
       <div class="collab-panel-wrap" style="width: 100%; transform: rotate(-1deg); transform-origin: center;">
-        <div style="background: #FFF9EF; border: 2.5px solid #080808; box-shadow: 5px 5px 0px #080808; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="background: var(--surface-elevated); border: 2.5px solid var(--border-ink); box-shadow: 5px 5px 0px var(--shadow-ink); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
           
           <!-- Item 1 -->
           <div style="display: flex; align-items: center; gap: 12px;">
             <div style="width: 22px; height: 22px; border-radius: 6px; background: #22c55e; border: 2px solid #080808; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
-            <span style="font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 700; color: #080808;">Work Together</span>
+            <span style="font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-main);">Open-Source Collaboration</span>
           </div>
 
           <!-- Item 2 -->
@@ -3923,7 +4555,7 @@
             <div style="width: 22px; height: 22px; border-radius: 6px; background: #22c55e; border: 2px solid #080808; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
-            <span style="font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 700; color: #080808;">Project Collaboration</span>
+            <span style="font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-main);">Full-Stack &amp; Android Builds</span>
           </div>
 
           <!-- Item 3 -->
@@ -3931,7 +4563,7 @@
             <div style="width: 22px; height: 22px; border-radius: 6px; background: #22c55e; border: 2px solid #080808; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
-            <span style="font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 700; color: #080808;">Freelance Opportunities</span>
+            <span style="font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-main);">AI &amp; MCP Experiments</span>
           </div>
 
         </div>
@@ -4005,8 +4637,10 @@
   <!-- SCRIPT FOR FORM EYE-TRACKING + SUBTLE GSAP SCROLL ENTRANCE -->
   <script>
     (function() {
-      // 1. Existing Cloud Mascot Eye Interaction
-      const passwordInput = document.getElementById('cw-password-input');
+      // 1. Cloud Mascot Eye Interaction & Contact Form Handler
+      const contactForm = document.getElementById('cloud-watch-contact-form');
+      const formFeedback = document.getElementById('cw-form-feedback');
+      const messageInput = document.getElementById('cw-message-input');
       const eyes = document.querySelectorAll('.cartoon-eye');
       const pupils = document.querySelectorAll('.cartoon-pupil');
       let isTyping = false;
@@ -4038,27 +4672,39 @@
         }, 200);
       }, 3000);
 
-      if (passwordInput) {
-        passwordInput.addEventListener('focus', () => {
+      if (messageInput) {
+        messageInput.addEventListener('focus', () => {
           isTyping = true;
-          eyes.forEach(eye => {
-            eye.style.height = '4px';
-            eye.style.borderRadius = '2px';
-            eye.style.backgroundColor = 'black';
-            const pupil = eye.querySelector('.cartoon-pupil');
-            if (pupil) pupil.style.display = 'none';
+          pupils.forEach(pupil => {
+            pupil.style.transform = 'translate(0px, 4px)';
           });
         });
 
-        passwordInput.addEventListener('blur', () => {
+        messageInput.addEventListener('blur', () => {
           isTyping = false;
-          eyes.forEach(eye => {
-            eye.style.height = '40px';
-            eye.style.borderRadius = '50% / 60%';
-            eye.style.backgroundColor = 'white';
-            const pupil = eye.querySelector('.cartoon-pupil');
-            if (pupil) pupil.style.display = 'block';
+          pupils.forEach(pupil => {
+            pupil.style.transform = 'translate(0px, 0px)';
           });
+        });
+      }
+
+      if (contactForm && formFeedback) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const formData = new FormData(contactForm);
+          const name = String(formData.get('name') || '').trim();
+          const email = String(formData.get('email') || '').trim();
+          const topic = String(formData.get('topic') || 'Portfolio Inquiry').trim();
+          const message = String(formData.get('message') || '').trim();
+
+          const mailtoUrl = 'mailto:sachit1751@gmail.com?subject=' +
+            encodeURIComponent(`[Portfolio] ${topic} — ${name}`) +
+            '&body=' +
+            encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+
+          formFeedback.style.display = 'block';
+          formFeedback.innerHTML = 'Opening your email client to send to <a href="' + mailtoUrl + '" style="color:#080808;text-decoration:underline;">sachit1751@gmail.com</a>.';
+          window.location.href = mailtoUrl;
         });
       }
 
@@ -4216,19 +4862,22 @@
       <div class="footer-line">
         <div class="col-half">
           <ul role="list" class="sub-nav-w w-list-unstyled">
-            <li><a href="https://gsap-webflow-offbrand.webflow.io/#flip"
+            <li><a href="#flip"
                 class="link-li-w footer w-inline-block w--current">
-                <div>Stack</div>
-              </a></li>
-            <li><a href="https://gsap-webflow-offbrand.webflow.io/#inertia" class="link-li-w footer w-inline-block">
-                <div>Experience</div>
-              </a></li>
-            <li><a href="https://gsap-webflow-offbrand.webflow.io/#scrolltrigger"
-                class="link-li-w footer w-inline-block">
-                <div>Architecture</div>
-              </a></li>
-            <li><a href="https://gsap-webflow-offbrand.webflow.io/#slider" class="link-li-w footer w-inline-block">
                 <div>Projects</div>
+              </a></li>
+            <li><a href="#scrolltrigger" class="link-li-w footer w-inline-block">
+                <div>Journey</div>
+              </a></li>
+            <li><a href="#services"
+                class="link-li-w footer w-inline-block">
+                <div>Focus</div>
+              </a></li>
+            <li><a href="#contact" class="link-li-w footer w-inline-block">
+                <div>Contact</div>
+              </a></li>
+            <li><a href="resume.html" class="link-li-w footer w-inline-block">
+                <div>Resume</div>
               </a></li>
           </ul>
         </div>
@@ -4238,11 +4887,11 @@
       </div>
     </div>
     <div class="footer-tagline-w" style="width: 100%; text-align: center; padding: 2.2rem 1.5rem 0.25rem 1.5rem;">
-      <p style="font-family: 'Work Sans', sans-serif; font-size: clamp(15px, 1.35vw, 20px); font-weight: 600; letter-spacing: 0.02em; color: var(--secondary, #ffe9cf); opacity: 0.9; margin: 0;">Turning complex ideas into scalable, end-to-end web applications.</p>
+      <p style="font-family: 'Work Sans', sans-serif; font-size: clamp(15px, 1.35vw, 20px); font-weight: 600; letter-spacing: 0.02em; color: var(--footer-fg); opacity: 0.9; margin: 0;">Building things that work — practical software across web, Android, and AI.</p>
     </div>
     <div data-animate="footerlogo" class="comp footer-logo" style="width: 100%; display: flex; justify-content: center; align-items: center; overflow: hidden; padding-top: 1.5rem; padding-bottom: 1.5rem;">
       <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1426 220" style="width: 100%; height: auto; display: block;">
-        <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="currentColor" font-family="'Anton', Impact, Arial, sans-serif" font-size="195" font-weight="900" letter-spacing="0.04em">JISHNU MONDAL</text>
+        <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="currentColor" font-family="'Anton', Impact, Arial, sans-serif" font-size="195" font-weight="900" letter-spacing="0.04em">SACHIT</text>
       </svg>
     </div>
     <div class="code-block w-embed w-script">
@@ -4376,35 +5025,29 @@
                   const secId = parentSec ? parentSec.id : "";
 
                   if (secId === "flip") {
-                    copyContent = `JISHNU MONDAL // FULL STACK TECH STACK
-Frontend: React 19, Next.js 15, TypeScript, Tailwind, GSAP, WebGL
-Backend: Node.js, Express, Go, Python (FastAPI), REST, GraphQL, gRPC
-Databases: PostgreSQL, Redis, MongoDB, Prisma ORM, Kafka
-DevOps: Docker, Kubernetes, AWS, Terraform, GitHub Actions
-Contact: jishnu.mondal.dev@gmail.com`;
+                    copyContent = `SACHIT // FEATURED PROJECTS
+1. Audify — Open-source music player for Android, Android TV, Wear OS, and desktop (github.com/sachit1751-art/Audify)
+2. MoneyPal — Native Android expense & budget tracker (github.com/sachit1751-art/MoneyPal)
+3. SKY / SKY ROMs — Android custom ROM discovery platform (github.com/sachit1751-art/SKY-website-v2)
+4. PK Road App — Community management platform (github.com/sachit1751-art/supabase-colony-app)
+5. Chat on Steroids — Local AI/MCP developer tooling (github.com/sachit1751-art/chat-on-steroids)
+6. Termux Ultimate — One-command Android terminal dev setup (github.com/sachit1751-art/Termux-ultimate)`;
                   } else if (secId === "scrolltrigger") {
-                    copyContent = `SYSTEM ARCHITECTURE BLUEPRINT
-Throughput: 100k+ events/sec | P99 Latency: <50ms | Uptime: 99.99%
-Architecture: Microservices + Event Sourcing (Kafka) + Edge Invalidation
-Security: Zero-Trust OAuth 2.0 / JWT + Cloudflare WAF
-Architect: Jishnu Mondal (jishnu.mondal.dev@gmail.com)`;
-                  } else if (secId === "slider") {
-                    copyContent = `FEATURED FULL STACK PROJECTS — JISHNU MONDAL
-1. Nexus AI Platform (Next.js 15, FastAPI, LangChain, PostgreSQL)
-2. Pulse Telemetry (React, Go, ClickHouse, WebSockets)
-3. DevFlow Cloud IDE (TypeScript, Docker, Kubernetes)
-4. HyperSync DB (Rust WASM, IndexedDB, CRDTs)
-5. Aether Commerce (Next.js, GraphQL, Stripe, Redis)
-Portfolio: https://jishnumondal.dev`;
-                  } else if (secId === "inertia") {
-                    copyContent = `JISHNU MONDAL — SENIOR FULL STACK ARCHITECT
-Experience: 8+ years building enterprise cloud & high-traffic web applications
-Specialties: Distributed Systems, Next.js / React, Microservices, Cloud Infra
-Email: jishnu.mondal.dev@gmail.com | GitHub: github.com/jishnumondal-dev`;
+                    copyContent = `SACHIT // BUILDER PROFILE
+Role: Student Developer · AI Engineer · Full-Stack & Android Developer
+Education: CBSE Class 11 (PCB + Psychology, expected Class 12 completion: 2028)
+Coursework: Anthropic Skill Jar developer curriculum completed
+Contact: sachit1751@gmail.com | github.com/sachit1751-art`;
+                  } else if (secId === "services") {
+                    copyContent = `SACHIT // TECHNICAL STACK
+Languages: Python, JavaScript, TypeScript, Kotlin, Java, HTML5, CSS3
+Web: React, Next.js, Vite, Tailwind CSS, Node.js, Express, REST APIs
+Data & Android: PostgreSQL, Supabase, SQLite / Room, Jetpack Compose, Android SDK, Wear OS, Capacitor
+AI & 3D: Anthropic Claude API, OpenAI API, Prompt Engineering & Caching, MCP, JSON-RPC, Three.js, WebGL, GSAP`;
                   } else if (secId === "marquee") {
-                    copyContent = "FULL STACK TOOLKIT: TypeScript, Next.js, React, Node.js, Python, Go, Docker, Kubernetes, AWS, PostgreSQL, Redis, Kafka, GSAP, Tailwind CSS.";
+                    copyContent = "SACHIT — Building things that work. GitHub: github.com/sachit1751-art | 3D Portfolio: sachin-portfoli.vercel.app";
                   } else {
-                    copyContent = "Jishnu Mondal — Full Stack Developer & Architect (jishnu.mondal.dev@gmail.com)";
+                    copyContent = "Sachit — Software Developer · AI Engineer · Full-Stack & Android Developer (sachit1751@gmail.com)";
                   }
 
                   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -4603,6 +5246,165 @@ Email: jishnu.mondal.dev@gmail.com | GitHub: github.com/jishnumondal-dev`;
         const observer = new MutationObserver(() => killWebflowBadge());
         observer.observe(document.documentElement, { childList: true, subtree: true });
       } catch (e) { }
+    })();
+  </script>
+  <script>
+    (() => {
+      var STORAGE_KEY = 'portfolio-theme';
+      var btn = document.getElementById('theme-toggle-btn');
+      var iconEl = document.getElementById('theme-toggle-icon');
+      var labelEl = document.getElementById('theme-toggle-label');
+
+      var sunSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+      var moonSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+      function applyTheme(theme) {
+        var resolved = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', resolved);
+        if (btn && iconEl && labelEl) {
+          var isDark = resolved === 'dark';
+          btn.setAttribute('aria-pressed', String(isDark));
+          btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          iconEl.innerHTML = isDark ? sunSvg : moonSvg;
+          labelEl.textContent = isDark ? 'Light' : 'Dark';
+        }
+      }
+
+      var initial = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(initial);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem(STORAGE_KEY, next);
+          } catch (e) {}
+          applyTheme(next);
+        });
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      var toggleBtn = document.getElementById('mobile-nav-toggle');
+      var iconEl = document.getElementById('mobile-nav-icon');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      var backdrop = document.getElementById('mobile-nav-backdrop');
+      if (!toggleBtn || !drawer || !backdrop) return;
+
+      var menuSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>';
+      var closeSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+      var closeMobileNavDrawer = null;
+
+      function setOpen(open) {
+        drawer.classList.toggle('is-open', open);
+        backdrop.classList.toggle('is-open', open);
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        if (iconEl) iconEl.innerHTML = open ? closeSvg : menuSvg;
+      }
+      closeMobileNavDrawer = function () { setOpen(false); };
+
+      toggleBtn.addEventListener('click', function () {
+        setOpen(!drawer.classList.contains('is-open'));
+      });
+
+      backdrop.addEventListener('click', function () {
+        setOpen(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+          setOpen(false);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 768 && drawer.classList.contains('is-open')) {
+          setOpen(false);
+        }
+      });
+
+      var sectionLinks = drawer.querySelectorAll('.mobile-nav-link[data-mobile-section]');
+
+      function scrollToTargetWithLenis(href) {
+        if (!href || href === '#') return false;
+        var target = document.querySelector(href);
+        if (!target) return false;
+
+        var scrollDestination = href === '#hero' ? 0 : target;
+        var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var activeLenis = window.lenis;
+
+        if (activeLenis && typeof activeLenis.scrollTo === 'function') {
+          if (typeof activeLenis.start === 'function') {
+            activeLenis.start();
+          }
+          activeLenis.scrollTo(scrollDestination, {
+            offset: 0,
+            immediate: prefersReducedMotion,
+            duration: prefersReducedMotion ? 0 : 1.15,
+            easing: function (t) {
+              return Math.min(1, 1.001 - Math.pow(2, -10 * t));
+            },
+            force: true,
+          });
+        } else if (href === '#hero') {
+          window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          });
+        } else {
+          target.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        }
+        return true;
+      }
+
+      document.addEventListener('click', function (e) {
+        var anchor = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!anchor) return;
+
+        var href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+
+        if (scrollToTargetWithLenis(href)) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (drawer.contains(anchor) && typeof closeMobileNavDrawer === 'function') {
+            closeMobileNavDrawer();
+          }
+
+          var sectionId = href.slice(1);
+          sectionLinks.forEach(function (link) {
+            link.classList.toggle('is-active', link.getAttribute('data-mobile-section') === sectionId);
+          });
+        }
+      }, true);
+
+      if ('IntersectionObserver' in window) {
+        var sectionIds = ['hero', 'flip', 'scrolltrigger', 'services', 'contact'];
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              sectionLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('data-mobile-section') === id);
+              });
+            }
+          });
+        }, { threshold: 0.25 });
+
+        sectionIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
     })();
   </script>
 </body>
