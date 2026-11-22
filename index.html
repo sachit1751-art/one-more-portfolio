@@ -117,23 +117,85 @@
     }
 
     @media screen and (max-width: 767px) {
+      html,
+      body,
+      #smooth-wrapper,
+      #smooth-content,
+      .main {
+        overflow-x: clip !important;
+        max-width: 100% !important;
+      }
+
+      .sec {
+        max-width: 100% !important;
+        overflow-x: clip !important;
+      }
+
       .theme-toggle-btn {
         top: 12px;
-        right: 62px;
-        padding: 7px 11px;
-        font-size: 11.5px;
+        right: 60px;
+        padding: 6px 11px;
+        font-size: 11px;
         height: 38px;
       }
       .nav-w .nav {
         justify-content: flex-start !important;
-        padding: 12px 124px 0 14px !important;
+        padding: 12px 164px 0 14px !important;
+        box-sizing: border-box !important;
+      }
+      .logo-banner-w {
+        max-width: 100% !important;
       }
       .logo-banner-w a {
         gap: 8px !important;
+        flex-wrap: nowrap !important;
+        min-width: 0 !important;
       }
       .logo-badge-text {
         font-size: 9px !important;
         padding: 2px 7px !important;
+        white-space: nowrap !important;
+      }
+
+      /* Mobile Hero Refinement */
+      .sec.hero {
+        min-height: 100svh !important;
+        height: auto !important;
+        padding: 5.5rem 0.75rem 2.5rem !important;
+        box-sizing: border-box !important;
+      }
+      .sec.hero .comp {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+        box-sizing: border-box !important;
+      }
+      .font-c.hero-text {
+        font-size: clamp(2.35rem, 11.8vw, 4.6rem) !important;
+        line-height: 0.96 !important;
+        max-width: 100% !important;
+      }
+      .comp.toggle-w {
+        top: 0 !important;
+        margin: 0.25rem 0 !important;
+      }
+      .par-base._w-ch {
+        max-width: 100% !important;
+        padding: 0 0.35rem !important;
+        font-size: clamp(0.92rem, 3.8vw, 1.05rem) !important;
+        line-height: 1.45 !important;
+      }
+      .kinetic-row-0,
+      .kinetic-row-2,
+      .kinetic-row-6 {
+        font-size: clamp(2.1rem, 9.5vw, 3.6rem) !important;
+      }
+      .kinetic-row-1,
+      .kinetic-row-3,
+      .kinetic-row-4,
+      .kinetic-row-5 {
+        font-size: clamp(2.5rem, 11.5vw, 4.4rem) !important;
       }
     }
 
@@ -148,7 +210,7 @@
         display: none;
       }
       .nav-w .nav {
-        padding-right: 108px !important;
+        padding-right: 110px !important;
       }
       .logo-badge-text {
         display: none !important;
@@ -202,12 +264,13 @@
         backdrop-filter: blur(2px);
         -webkit-backdrop-filter: blur(2px);
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
-        transition: opacity 0.2s ease;
+        touch-action: none;
+        will-change: opacity;
       }
 
       .mobile-nav-backdrop.is-open {
-        opacity: 1;
         pointer-events: auto;
       }
 
@@ -217,6 +280,9 @@
         top: 60px;
         left: 12px;
         right: 12px;
+        max-height: calc(100dvh - 76px);
+        overflow-y: auto;
+        box-sizing: border-box;
         z-index: 99998;
         background: var(--surface-card);
         color: var(--text-main);
@@ -225,14 +291,13 @@
         border-radius: 16px;
         padding: 14px;
         opacity: 0;
-        transform: translateY(-10px) scale(0.98);
+        visibility: hidden;
+        transform-origin: top center;
+        will-change: transform, opacity;
         pointer-events: none;
-        transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .mobile-nav-drawer.is-open {
-        opacity: 1;
-        transform: translateY(0) scale(1);
         pointer-events: auto;
       }
 
@@ -271,6 +336,7 @@
         font-family: 'Work Sans', sans-serif;
         font-size: 13.5px;
         font-weight: 700;
+        box-sizing: border-box;
         transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
       }
 
@@ -287,6 +353,16 @@
         background: #ffe600;
         color: #080808;
         box-shadow: 2.5px 2.5px 0px var(--shadow-ink);
+      }
+    }
+
+    @media screen and (max-width: 359px) {
+      .mobile-nav-grid {
+        gap: 6px;
+      }
+      .mobile-nav-link {
+        padding: 9px 10px;
+        font-size: 12.5px;
       }
     }
 
@@ -383,21 +459,140 @@
       }
     }
 
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 767px) {
+      .contact-editorial-sec {
+        padding: 3.25rem 1rem 4.25rem 1rem !important;
+        overflow: clip !important;
+      }
+      .contact-header-wrap {
+        margin-bottom: 1.5rem !important;
+      }
+      .contact-header-wrap h2 {
+        font-size: clamp(2.1rem, 10vw, 3rem) !important;
+      }
+      .contact-grid-container {
+        gap: 28px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .contact-col-left,
+      .contact-col-center,
+      .contact-col-right {
+        max-width: 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .connect-banner-wrap,
+      .project-banner-wrap,
+      .collab-panel-wrap {
+        width: calc(100% - 12px) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+      .connect-banner-wrap {
+        transform: rotate(-1.5deg) !important;
+      }
+      .project-banner-wrap {
+        transform: rotate(1.5deg) !important;
+      }
+      .collab-panel-wrap {
+        transform: rotate(-0.5deg) !important;
+      }
+      .social-neo-card {
+        transform: none !important;
+        max-width: 100% !important;
+      }
+      .social-card-inner {
+        min-width: 0 !important;
+      }
+      .social-card-inner > div {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+      }
+      .social-card-inner > div > div:last-child {
+        min-width: 0 !important;
+        overflow-wrap: anywhere !important;
+      }
+      .cloud-watch-card {
+        padding: 1rem 0.5rem !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
       .decor-daisy {
-        bottom: 10px !important;
-        left: 10px !important;
-        transform: scale(0.7) rotate(-8deg) !important;
+        bottom: 8px !important;
+        left: 8px !important;
+        transform: scale(0.55) rotate(-8deg) !important;
         transform-origin: bottom left !important;
       }
       .decor-cloud-left {
         display: none !important;
       }
       .decor-cloud-right {
-        bottom: 10px !important;
-        right: 10px !important;
-        transform: scale(0.75) !important;
+        bottom: 8px !important;
+        right: 8px !important;
+        transform: scale(0.6) !important;
         transform-origin: bottom right !important;
+      }
+      .decor-airplane {
+        right: 10px !important;
+        top: 10px !important;
+        transform: scale(0.58) rotate(10deg) !important;
+        transform-origin: top right !important;
+        opacity: 0.8 !important;
+      }
+      .contact-decor-layer > div:first-child {
+        display: none !important;
+      }
+
+      /* Marquee & Footer Mobile Fixes */
+      #marquee {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+        overflow: clip !important;
+      }
+      #marquee .comp.scroller {
+        overflow: clip !important;
+      }
+      #marquee .scroller-text {
+        font-size: clamp(3rem, 16vw, 5.5rem) !important;
+      }
+      #marquee .marquee-img {
+        width: clamp(4.5rem, 20vw, 8.5rem) !important;
+      }
+
+      .sec.footer {
+        padding-top: 3.5rem !important;
+        padding-bottom: 0 !important;
+      }
+      footer .comp.footer {
+        width: 92% !important;
+      }
+      footer .sub-nav-w {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 0.35rem !important;
+      }
+      footer .sub-nav-w .link-li-w {
+        padding: 0.42rem 0.72rem !important;
+        font-size: 13.5px !important;
+      }
+      .footer-tagline-w {
+        padding: 1.4rem 1rem 0.25rem 1rem !important;
+      }
+      .comp.footer-logo {
+        min-height: 0 !important;
+        margin-top: 0.5rem !important;
+        padding-top: 0.75rem !important;
+        padding-bottom: 1rem !important;
+      }
+    }
+
+    @media screen and (max-width: 359px) {
+      .cartoon-face-wrap {
+        transform: scale(0.84) !important;
+        transform-origin: center center !important;
+        margin-top: -10px !important;
+        margin-bottom: -10px !important;
       }
     }
 </style>
@@ -852,6 +1047,10 @@
       height: 100% !important;
       z-index: 2 !important;
       pointer-events: none !important;
+    }
+
+    .journey-svg-canvas-mobile {
+      display: none !important;
     }
 
     /* Cards Layer */
@@ -1745,40 +1944,701 @@
     }
 
     @media screen and (max-width: 767px) {
+      /* Flower Section Mobile Layout */
       .flower-about-heading {
-        font-size: clamp(3rem, 11vw, 5.5rem);
+        font-size: clamp(2.15rem, 10vw, 3.8rem);
       }
       .flower-bg-typography {
-        padding: 0 3vw;
+        padding: 4.5rem 4vw 3.5rem;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: stretch;
+      }
+      .flower-bg-col-left {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .flower-bg-col-right {
+        align-items: flex-end;
+        text-align: right;
       }
       .flower-bg-word {
-        font-size: clamp(1.4rem, 4.8vw, 2.4rem);
+        font-size: clamp(1.45rem, 5.8vw, 2.3rem);
       }
       .flower-stage {
-        width: min(80vmin, 400px);
-        height: min(80vmin, 400px);
+        width: min(82vw, 340px);
+        height: min(82vw, 340px);
+        max-width: calc(100vw - 24px);
+        max-height: calc(100vw - 24px);
       }
       .flower-card {
         border-width: 2.5px;
         box-shadow: 4px 4px 0px #000000;
         padding: 0.25em 0.55em;
+        max-width: 92%;
       }
       .flower-card-noir {
-        top: 20%;
-        left: 2%;
+        top: 16%;
+        left: 0%;
+        font-size: clamp(1.35rem, 5.4vw, 2.1rem);
       }
       .flower-card-studio {
-        top: 36%;
-        left: 22%;
+        top: 38%;
+        left: 10%;
+        font-size: clamp(1.25rem, 5vw, 1.95rem);
       }
       .flower-card-26,
-    .flower-card-06 {
-        top: 24%;
-        right: 2%;
+      .flower-card-06 {
+        top: 18%;
+        right: 0%;
+        font-size: clamp(1.4rem, 5.6vw, 2.2rem);
       }
       .flower-card-20 {
-        top: 58%;
-        left: 34%;
+        top: 64%;
+        left: 52%;
+        font-size: clamp(1.4rem, 5.6vw, 2.2rem);
+      }
+
+      /* Selected Projects (#flip) Mobile Layout */
+      #flip,
+      #flip .comp,
+      #content {
+        overflow-x: clip !important;
+      }
+      .selected-projects-header {
+        margin-bottom: 2rem !important;
+        padding-top: 0.5rem !important;
+      }
+      .selected-projects-header > div {
+        max-width: 100% !important;
+      }
+      .selected-projects-title {
+        font-size: clamp(2.1rem, 10.5vw, 3.4rem) !important;
+      }
+      #flip .flip-list-w {
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-row-gap: 1.75rem !important;
+      }
+      #flip .flip-item {
+        aspect-ratio: auto !important;
+        min-height: 0 !important;
+      }
+      #flip .flip-project-frame,
+      #flip .flip-project-img {
+        position: relative !important;
+        inset: auto !important;
+        height: auto !important;
+      }
+      #flip .proj-showcase-card {
+        grid-template-columns: 1fr !important;
+        padding: 18px 16px !important;
+        height: auto !important;
+      }
+      #flip .proj-showcase-visual {
+        display: none !important;
+      }
+      #flip .proj-showcase-title {
+        font-size: clamp(22px, 6.5vw, 28px) !important;
+      }
+      #flip .proj-showcase-desc {
+        font-size: 13px !important;
+        line-height: 1.45 !important;
+      }
+      #flip .flip-visit-btn,
+      #flip .flip-card-container:hover .flip-visit-btn,
+      #flip .flip-visit-btn:hover {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        margin-top: 10px !important;
+        padding: 9px 16px !important;
+        font-size: 12px !important;
+        box-shadow: 3px 3px 0px var(--shadow-ink) !important;
+      }
+      .more-projects-wrap {
+        margin-top: 2.75rem !important;
+        padding: 0 !important;
+      }
+      .more-projects-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+
+      /* Builder Journey (#scrolltrigger) Mobile Pinned GSAP Roadmap */
+      #scrolltrigger.scrolltrigger-sec {
+        height: 700svh !important;
+        position: relative !important;
+        padding: 0 !important;
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+      }
+      #scrolltrigger .sticky-w {
+        position: sticky !important;
+        top: 0 !important;
+        height: 100vh !important;
+        height: 100svh !important;
+        width: 100% !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+      #scrolltrigger .comp.video {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 1rem !important;
+        box-sizing: border-box !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+      #scrolltrigger [data-videogrow="title"] {
+        font-size: clamp(2.75rem, 14.5vw, 5rem) !important;
+        line-height: 0.98 !important;
+        text-align: center !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+        overflow: visible !important;
+      }
+      #scrolltrigger .layer:not(.flex-b) {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        z-index: 0 !important;
+      }
+      #scrolltrigger .sky-scroller {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        border-radius: 0 !important;
+      }
+      #scrolltrigger .sky-scroller img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+      }
+      #scrolltrigger .journey-stage-wrap {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: hidden !important;
+        z-index: 10 !important;
+      }
+      #scrolltrigger .journey-stage-inner {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        height: 2220px !important;
+        margin: 0 auto !important;
+        will-change: transform;
+      }
+      #scrolltrigger .journey-svg-canvas {
+        display: none !important;
+      }
+      #scrolltrigger .journey-svg-canvas-mobile {
+        display: block !important;
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        z-index: 2 !important;
+        pointer-events: none !important;
+      }
+      #scrolltrigger .journey-title-banner {
+        position: absolute !important;
+        left: 14px !important;
+        top: 56px !important;
+        margin: 0 !important;
+        max-width: calc(100% - 28px) !important;
+      }
+      #scrolltrigger .title-my {
+        font-size: 1.25rem !important;
+        padding: 0.25rem 0.72rem 0.18rem !important;
+        border-width: 3px !important;
+      }
+      #scrolltrigger .title-journey {
+        font-size: clamp(1.75rem, 8.2vw, 2.45rem) !important;
+        padding: 0.28rem 0.95rem 0.36rem !important;
+        border-width: 3px !important;
+      }
+      #scrolltrigger .journey-cards-layer {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        z-index: 12 !important;
+        pointer-events: none !important;
+      }
+      #scrolltrigger .j-milestone {
+        position: absolute !important;
+        width: auto !important;
+        max-width: calc(100% - 70px) !important;
+        box-sizing: border-box !important;
+      }
+      #scrolltrigger #m1-beginning {
+        left: 14px !important;
+        right: 16px !important;
+        top: 182px !important;
+        max-width: 260px !important;
+      }
+      #scrolltrigger #m2-school {
+        left: 14px !important;
+        right: 60px !important;
+        top: 380px !important;
+        max-width: 295px !important;
+      }
+      #scrolltrigger #m3-class12 {
+        left: 56px !important;
+        right: 14px !important;
+        top: 635px !important;
+        max-width: 305px !important;
+      }
+      #scrolltrigger #m4-college {
+        left: 14px !important;
+        right: 60px !important;
+        top: 915px !important;
+        max-width: 305px !important;
+      }
+      #scrolltrigger #m5-projects {
+        left: 56px !important;
+        right: 14px !important;
+        top: 1185px !important;
+        max-width: 305px !important;
+      }
+      #scrolltrigger #m6-creator {
+        left: 14px !important;
+        right: 60px !important;
+        top: 1445px !important;
+        max-width: 295px !important;
+      }
+      #scrolltrigger #m7-startup {
+        left: 56px !important;
+        right: 14px !important;
+        top: 1695px !important;
+        max-width: 305px !important;
+      }
+      #scrolltrigger #m8-future {
+        left: 14px !important;
+        right: 56px !important;
+        top: 1905px !important;
+        max-width: 310px !important;
+      }
+      #scrolltrigger #m9-airplane {
+        display: block !important;
+        left: auto !important;
+        right: 14px !important;
+        top: 2075px !important;
+        max-width: 80px !important;
+      }
+      #scrolltrigger .j-milestone > div {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      #scrolltrigger .j-milestone > div > div:first-child {
+        flex-wrap: wrap !important;
+        gap: 0.35rem !important;
+        margin-bottom: 0.3rem !important;
+        align-items: center !important;
+      }
+      #scrolltrigger .sticker-illus {
+        height: 40px !important;
+        width: auto !important;
+        max-width: 68px !important;
+      }
+      #scrolltrigger .j-badge-yellow {
+        font-size: 0.78rem !important;
+        padding: 0.18rem 0.55rem !important;
+        white-space: normal !important;
+      }
+      #scrolltrigger .j-badge-pink,
+      #scrolltrigger .j-badge-white {
+        font-size: 0.68rem !important;
+        white-space: normal !important;
+      }
+      #scrolltrigger .j-card {
+        padding: 0.6rem 0.8rem !important;
+        font-size: 0.8rem !important;
+        box-sizing: border-box !important;
+      }
+      #scrolltrigger .j-list li {
+        font-size: 0.78rem !important;
+        line-height: 1.32 !important;
+      }
+    }
+  </style>
+
+  <style id="mobile-and-theme-cascade-fixes">
+    /* Dark theme variables repeated after Webflow CSS to ensure cascade precedence across all breakpoints */
+    html[data-theme="dark"],
+    html[data-theme="dark"] body {
+      --secondary: #14100d;
+      --primary: #f5e6d3;
+      --white: #1e1814;
+    }
+
+    footer.sec.footer {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    @media screen and (max-width: 767px) {
+      html,
+      body,
+      #smooth-wrapper,
+      #smooth-content,
+      .main,
+      #content {
+        overflow-x: clip !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .sec {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: clip !important;
+        box-sizing: border-box !important;
+      }
+
+      /* Top bar & floating theme/menu controls */
+      .nav-w {
+        width: 100% !important;
+        max-width: 100% !important;
+        pointer-events: none !important;
+      }
+
+      .nav-w .nav {
+        justify-content: flex-start !important;
+        align-items: center !important;
+        min-height: 44px !important;
+        padding: 12px 156px 0 14px !important;
+        box-sizing: border-box !important;
+      }
+
+      .theme-toggle-btn {
+        top: 12px !important;
+        right: 60px !important;
+        height: 38px !important;
+        padding: 6px 11px !important;
+        font-size: 11px !important;
+      }
+
+      .mobile-nav-toggle {
+        top: 12px !important;
+        right: 12px !important;
+        width: 42px !important;
+        height: 38px !important;
+      }
+
+      .mobile-nav-drawer {
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        max-width: calc(100vw - 24px) !important;
+      }
+
+      /* Hero & GSAP Toggle fix (prevents Webflow .toggle-w width/height collision with .comp.toggle-w) */
+      #hero.sec.hero {
+        min-height: 100svh !important;
+        height: auto !important;
+        padding: 5.5rem 0.9rem 2.75rem !important;
+        gap: 0.6rem !important;
+        justify-content: center !important;
+      }
+
+      #hero .comp {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding-left: 0.25rem !important;
+        padding-right: 0.25rem !important;
+        box-sizing: border-box !important;
+      }
+
+      #hero .font-c.hero-text {
+        font-size: clamp(2.4rem, 12vw, 4.5rem) !important;
+        line-height: 0.96 !important;
+        max-width: 100% !important;
+        word-break: keep-all !important;
+      }
+
+      #hero .comp.toggle-w {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        top: 0 !important;
+        margin: 0.4rem 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+
+      #hero label.toggle-w {
+        width: 8.5rem !important;
+        height: 4.25rem !important;
+        min-width: 0 !important;
+        margin: 0 auto !important;
+        flex: none !important;
+      }
+
+      #hero label.toggle-w .toggle-slider {
+        padding: 0.35rem !important;
+        border-width: 0.25rem !important;
+        border-radius: 999px !important;
+        align-items: center !important;
+      }
+
+      #hero label.toggle-w .toggle-ball {
+        width: 3.05rem !important;
+        height: 3.05rem !important;
+        border-width: 0.2rem !important;
+      }
+
+      #hero label.toggle-w:has(input:checked) .toggle-ball {
+        transform: translateX(4.25rem) !important;
+      }
+
+      #hero .par-base._w-ch {
+        max-width: 36ch !important;
+        width: 100% !important;
+        padding: 0 0.25rem !important;
+        font-size: clamp(0.95rem, 3.9vw, 1.08rem) !important;
+        line-height: 1.48 !important;
+        box-sizing: border-box !important;
+      }
+
+      #hero .kinetic-strips-wrapper {
+        width: 170vw !important;
+        height: 145svh !important;
+      }
+
+      /* Flower section mobile tuning */
+      #flower-track.flower-anim-track {
+        height: 280svh !important;
+      }
+
+      #flower-track .flower-sticky-container {
+        height: 100svh !important;
+      }
+
+      #flower-track .flower-top-wave-layer {
+        height: clamp(60px, 14vw, 96px) !important;
+      }
+
+      #flower-track .flower-about-heading {
+        font-size: clamp(2.15rem, 10vw, 3.6rem) !important;
+      }
+
+      #flower-track .flower-bg-typography {
+        padding: 5.5rem 5vw 4.25rem !important;
+      }
+
+      #flower-track .flower-stage {
+        width: min(76vw, 305px) !important;
+        height: min(76vw, 305px) !important;
+        max-width: calc(100vw - 28px) !important;
+        max-height: calc(100vw - 28px) !important;
+      }
+
+      #flower-track .flower-card-noir {
+        top: 10% !important;
+        left: 2% !important;
+        font-size: clamp(1.25rem, 5.2vw, 1.95rem) !important;
+      }
+
+      #flower-track .flower-card-studio {
+        top: 39% !important;
+        left: 12% !important;
+        font-size: clamp(1.18rem, 4.9vw, 1.85rem) !important;
+      }
+
+      #flower-track .flower-card-26,
+      #flower-track .flower-card-06 {
+        top: 12% !important;
+        right: 2% !important;
+        font-size: clamp(1.3rem, 5.4vw, 2.05rem) !important;
+      }
+
+      #flower-track .flower-card-20 {
+        top: 67% !important;
+        left: 55% !important;
+        font-size: clamp(1.3rem, 5.4vw, 2.05rem) !important;
+      }
+
+      /* Selected Projects (#flip) */
+      #flip.sec.reorganise {
+        padding: 3.5rem 0.9rem !important;
+      }
+
+      #flip .comp {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+
+      #flip .flip-list-w {
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-row-gap: 1.5rem !important;
+      }
+
+      #flip .flip-item {
+        padding: 0 !important;
+      }
+
+      #flip .flip-visit-btn {
+        display: inline-flex !important;
+        align-self: flex-start !important;
+      }
+
+      #flip .more-projects-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      #flip .more-projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      /* Builder Journey (#scrolltrigger) */
+      #scrolltrigger .j-badge-white {
+        white-space: normal !important;
+      }
+
+      /* Core Focus (#services) */
+      #services.services-track-sec {
+        padding: 3rem 0.9rem 3.5rem !important;
+      }
+
+      #services .services-content-overlay {
+        padding: 1.5rem 0.85rem 1.85rem !important;
+      }
+
+      #services .services-title-card {
+        padding: 6px 20px !important;
+      }
+
+      #services .title-accent-left {
+        left: -12px !important;
+        transform: rotate(-30deg) scale(0.68) !important;
+      }
+
+      #services .title-accent-right {
+        right: -12px !important;
+        transform: rotate(25deg) scale(0.68) !important;
+      }
+
+      /* Contact (#contact) */
+      #contact.contact-editorial-sec {
+        padding: 3rem 0.9rem 4rem !important;
+      }
+
+      #contact .connect-banner-wrap,
+      #contact .project-banner-wrap,
+      #contact .collab-panel-wrap {
+        width: calc(100% - 14px) !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      #contact .cw-input {
+        font-size: 16px !important;
+      }
+
+      /* Marquee & Footer */
+      #marquee .comp.scroller {
+        width: 100% !important;
+        min-width: 100% !important;
+      }
+
+      footer.sec.footer {
+        padding: 3rem 0 0 !important;
+      }
+
+      footer .comp.footer {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 1rem !important;
+        box-sizing: border-box !important;
+      }
+
+      footer .footer-line {
+        margin-top: 0 !important;
+        gap: 1rem !important;
+      }
+
+      footer .comp.footer-logo {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 0.75rem 0.85rem 1.5rem !important;
+        box-sizing: border-box !important;
+      }
+    }
+
+    @media screen and (max-width: 559px) {
+      #flip .more-projects-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .theme-toggle-btn {
+        width: 38px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+      }
+
+      #theme-toggle-label {
+        display: none !important;
+      }
+
+      .nav-w .nav {
+        padding-right: 110px !important;
+      }
+
+      .logo-badge-text {
+        display: none !important;
+      }
+    }
+
+    @media screen and (max-width: 400px) {
+      #contact .cartoon-face-wrap {
+        transform: scale(0.86) !important;
+        transform-origin: center center !important;
+        margin: -8px auto !important;
+      }
+
+      #services .service-card {
+        padding: 12px !important;
+        gap: 10px !important;
+      }
+
+      #services .service-icon-box {
+        width: 46px !important;
+        height: 46px !important;
+      }
+
+      #services .service-title-pill {
+        font-size: 13.5px !important;
+        white-space: normal !important;
+      }
+    }
+
+    @media screen and (max-width: 340px) {
+      #contact .cartoon-face-wrap {
+        transform: scale(0.76) !important;
+        margin: -16px auto !important;
       }
     }
   </style>
@@ -1923,13 +2783,13 @@
     <span id="theme-toggle-icon" aria-hidden="true" style="display:inline-flex;align-items:center;"></span>
     <span id="theme-toggle-label">Dark</span>
   </button>
-  <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+  <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-haspopup="dialog">
     <span id="mobile-nav-icon" aria-hidden="true" style="display:inline-flex;align-items:center;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
     </span>
   </button>
   <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
-  <div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-label="Mobile Navigation">
+  <div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile Navigation">
     <div class="mobile-nav-header">
       <span>Jump to Section</span>
       <span>Sachit</span>
@@ -2054,7 +2914,7 @@
                 <path fill="currentColor" d="M0 0h1383.96v1011.61H0z"></path>
               </clippath>
             </defs>
-          </svg><label data-css="toggle" aria-role="switch" aria-label="turn gsap on" data-hero="toggle"
+          </svg><label data-css="toggle" role="switch" aria-label="turn gsap on" data-hero="toggle"
             class="toggle-w" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
             <div class="toggle-slider-shadow"></div><input type="checkbox" class="toggle-html-input"><span
               class="toggle-slider">
@@ -2064,8 +2924,6 @@
         <div class="comp">
           <div data-hero="par" class="par-base _w-ch">Student developer building full-stack web apps, native Android software, AI integrations, MCP tooling, and practical automation workflows.</div>
         </div>
-
-  </div>
   <div data-hero="layer" class="layer hero-alt"
     style="translate: none; rotate: none; scale: none; transform: translate(0%, 10%); opacity: 1; visibility: inherit;"></div>
   <div class="code-block w-embed w-script">
@@ -2338,9 +3196,10 @@
           if (par.length) parSplit = split(par, "lines");
 
           // Initial state
+          const isMobileHero = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
           if (titleSplit) gsap.set((titleSplit.flat() || []).filter(Boolean), { yPercent: -110 });
           gsap.set(layer, { autoAlpha: 1 });
-          if (toggle) gsap.set(toggle, { scale: 3, rotation: 360 });
+          if (toggle) gsap.set(toggle, { scale: isMobileHero ? 1.5 : 3, rotation: 360 });
           if (parSplit) gsap.set(parSplit, { autoAlpha: 0, yPercent: 100 });
           gsap.set(alpha, { autoAlpha: 0, scale: 0.7 });
           if (scribble.length) gsap.set(scribble, { autoAlpha: 0 });
@@ -2594,6 +3453,9 @@
         if (!track || !section) return;
 
         // Clean up previous instance if any
+        if (section._flowerMm) {
+          section._flowerMm.revert();
+        }
         if (section._flowerTl) {
           section._flowerTl.kill();
           if (typeof ScrollTrigger !== "undefined") {
@@ -2602,75 +3464,120 @@
           }
         }
 
-        // Set initial states & origins
-        gsap.set(".flower-card", { autoAlpha: 0, scale: 0.82, y: 35 });
-        gsap.set(".flower-card-inner", { yPercent: 120 });
-        gsap.set(".flower-about-heading", { autoAlpha: 0, x: 0, y: 0, scale: 0.85 });
-        gsap.set(".flower-bg-col-left", { y: 200, autoAlpha: 0 });
-        gsap.set(".flower-bg-col-right", { y: 240, autoAlpha: 0 });
-        gsap.set(".flower-art-wrapper", { scale: 0.94 });
-        gsap.set(".flower-petals-group", { svgOrigin: "300 300" });
-        gsap.set(".flower-center-circle", { svgOrigin: "300 300" });
+        const mm = gsap.matchMedia();
 
-        const flowerTl = gsap.timeline({
-          scrollTrigger: {
-            id: "flowerScrollTrigger",
-            trigger: "#flower-track",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1,
-            invalidateOnRefresh: true,
-          }
+        mm.add("(min-width: 768px)", () => {
+          gsap.set(".flower-card", { autoAlpha: 0, scale: 0.82, y: 35 });
+          gsap.set(".flower-card-inner", { yPercent: 120 });
+          gsap.set(".flower-about-heading", { autoAlpha: 0, x: 0, y: 0, scale: 0.85 });
+          gsap.set(".flower-bg-col-left", { y: 200, autoAlpha: 0 });
+          gsap.set(".flower-bg-col-right", { y: 240, autoAlpha: 0 });
+          gsap.set(".flower-art-wrapper", { scale: 0.94 });
+          gsap.set(".flower-petals-group", { svgOrigin: "300 300" });
+          gsap.set(".flower-center-circle", { svgOrigin: "300 300" });
+
+          const flowerTl = gsap.timeline({
+            scrollTrigger: {
+              id: "flowerScrollTrigger",
+              trigger: "#flower-track",
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 1,
+              invalidateOnRefresh: true,
+            }
+          });
+
+          flowerTl.to(".flower-petals-group", { rotation: 220, svgOrigin: "300 300", ease: "none", duration: 1 }, 0);
+          flowerTl.to(".flower-art-wrapper", { scale: 1.35, ease: "power1.inOut", duration: 0.50 }, 0);
+
+          flowerTl.to(".flower-about-heading", { x: -330, y: -170, autoAlpha: 1, scale: 1, duration: 0.18, ease: "power2.out" }, 0.02);
+          flowerTl.to(".flower-about-heading", { y: -540, autoAlpha: 0, duration: 0.16, ease: "power2.in" }, 0.22);
+
+          flowerTl.to(".flower-bg-col-left", { autoAlpha: 1, duration: 0.14, ease: "power1.out" }, 0.10);
+          flowerTl.to(".flower-bg-col-right", { autoAlpha: 1, duration: 0.14, ease: "power1.out" }, 0.10);
+
+          flowerTl.to(".flower-bg-col-left", { y: -180, ease: "none", duration: 0.8 }, 0);
+          flowerTl.to(".flower-bg-col-right", { y: -220, ease: "none", duration: 0.8 }, 0);
+
+          flowerTl.to(".flower-card-noir", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.15);
+          flowerTl.to(".flower-card-noir .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.16);
+
+          flowerTl.to(".flower-card-studio", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.23);
+          flowerTl.to(".flower-card-studio .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.24);
+
+          flowerTl.to(".flower-card-26", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.30);
+          flowerTl.to(".flower-card-26 .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.31);
+
+          flowerTl.to(".flower-card-20", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.37);
+          flowerTl.to(".flower-card-20 .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.38);
+
+          flowerTl.to(".flower-card", { autoAlpha: 0, scale: 1.45, y: -25, stagger: 0.02, duration: 0.10, ease: "power2.in" }, 0.50);
+
+          flowerTl.to(".flower-bg-col-left", { x: -80, autoAlpha: 0, duration: 0.16, ease: "power2.in" }, 0.52);
+          flowerTl.to(".flower-bg-col-right", { x: 80, autoAlpha: 0, duration: 0.16, ease: "power2.in" }, 0.52);
+
+          flowerTl.to(".flower-art-wrapper", { scale: 24, ease: "power2.in", duration: 0.28 }, 0.52);
+
+          flowerTl.to(".flower-white-transition", { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.74);
+
+          section._flowerTl = flowerTl;
         });
 
-        // Rotation & Progressive Scaling
-        flowerTl.to(".flower-petals-group", { rotation: 220, svgOrigin: "300 300", ease: "none", duration: 1 }, 0);
-        flowerTl.to(".flower-art-wrapper", { scale: 1.35, ease: "power1.inOut", duration: 0.50 }, 0);
+        mm.add("(max-width: 767px)", () => {
+          gsap.set(".flower-card", { autoAlpha: 0, scale: 0.85, y: 24 });
+          gsap.set(".flower-card-inner", { yPercent: 115 });
+          gsap.set(".flower-about-heading", { autoAlpha: 0, x: 0, y: 20, scale: 0.9 });
+          gsap.set(".flower-bg-col-left", { y: 40, autoAlpha: 0 });
+          gsap.set(".flower-bg-col-right", { y: 40, autoAlpha: 0 });
+          gsap.set(".flower-art-wrapper", { scale: 0.92 });
+          gsap.set(".flower-petals-group", { svgOrigin: "300 300" });
+          gsap.set(".flower-center-circle", { svgOrigin: "300 300" });
 
-        // "About Me" Heading: emerges from behind the upper side of the flower, moves to left, then exits upward
-        flowerTl.to(".flower-about-heading", { x: -330, y: -170, autoAlpha: 1, scale: 1, duration: 0.18, ease: "power2.out" }, 0.02);
-        flowerTl.to(".flower-about-heading", { y: -540, autoAlpha: 0, duration: 0.16, ease: "power2.in" }, 0.22);
+          const flowerTl = gsap.timeline({
+            scrollTrigger: {
+              id: "flowerScrollTrigger",
+              trigger: "#flower-track",
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 1,
+              invalidateOnRefresh: true,
+            }
+          });
 
-        // Behind-the-Flower Typography: starts invisible, reveals only after user scrolls
-        flowerTl.to(".flower-bg-col-left", { autoAlpha: 1, duration: 0.14, ease: "power1.out" }, 0.10);
-        flowerTl.to(".flower-bg-col-right", { autoAlpha: 1, duration: 0.14, ease: "power1.out" }, 0.10);
+          flowerTl.to(".flower-petals-group", { rotation: 220, svgOrigin: "300 300", ease: "none", duration: 1 }, 0);
+          flowerTl.to(".flower-art-wrapper", { scale: 1.18, ease: "power1.inOut", duration: 0.50 }, 0);
 
-        // Upward parallax scroll behind flower
-        flowerTl.to(".flower-bg-col-left", { y: -180, ease: "none", duration: 0.8 }, 0);
-        flowerTl.to(".flower-bg-col-right", { y: -220, ease: "none", duration: 0.8 }, 0);
+          flowerTl.to(".flower-about-heading", { x: 0, y: "-20vh", autoAlpha: 1, scale: 1, duration: 0.16, ease: "power2.out" }, 0.02);
+          flowerTl.to(".flower-about-heading", { y: "-32vh", autoAlpha: 0, duration: 0.14, ease: "power2.in" }, 0.22);
 
-        // PHASE 3: Staggered Entrance of 4 Typography Cards (emerging from inside the boxes)
-        // 1. NOIR / RESUME
-        flowerTl.to(".flower-card-noir", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.15);
-        flowerTl.to(".flower-card-noir .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.16);
+          flowerTl.to(".flower-bg-col-left", { autoAlpha: 1, y: 0, duration: 0.15, ease: "power1.out" }, 0.12);
+          flowerTl.to(".flower-bg-col-right", { autoAlpha: 1, y: 0, duration: 0.15, ease: "power1.out" }, 0.12);
 
-        // 2. Studio
-        flowerTl.to(".flower-card-studio", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.23);
-        flowerTl.to(".flower-card-studio .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.24);
+          flowerTl.to(".flower-card-noir", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.15);
+          flowerTl.to(".flower-card-noir .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.16);
 
-        // 3. 26
-        flowerTl.to(".flower-card-26", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.30);
-        flowerTl.to(".flower-card-26 .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.31);
+          flowerTl.to(".flower-card-studio", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.23);
+          flowerTl.to(".flower-card-studio .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.24);
 
-        // 4. 20
-        flowerTl.to(".flower-card-20", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.37);
-        flowerTl.to(".flower-card-20 .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.38);
+          flowerTl.to(".flower-card-26", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.30);
+          flowerTl.to(".flower-card-26 .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.31);
 
-        // PHASE 4: Whole Flower Zoom (Both petals and yellow center circle zoom together)
-        // Cards disperse & fade away
-        flowerTl.to(".flower-card", { autoAlpha: 0, scale: 1.45, y: -25, stagger: 0.02, duration: 0.10, ease: "power2.in" }, 0.50);
+          flowerTl.to(".flower-card-20", { autoAlpha: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(1.2)" }, 0.37);
+          flowerTl.to(".flower-card-20 .flower-card-inner", { yPercent: 0, duration: 0.14, ease: "power3.out" }, 0.38);
 
-        // Behind-the-flower typography fades away as flower zooms
-        flowerTl.to(".flower-bg-col-left", { x: -80, autoAlpha: 0, duration: 0.16, ease: "power2.in" }, 0.52);
-        flowerTl.to(".flower-bg-col-right", { x: 80, autoAlpha: 0, duration: 0.16, ease: "power2.in" }, 0.52);
+          flowerTl.to(".flower-card", { autoAlpha: 0, scale: 1.2, y: -18, stagger: 0.02, duration: 0.10, ease: "power2.in" }, 0.50);
 
-        // Entire flower artwork zooms together into the camera
-        flowerTl.to(".flower-art-wrapper", { scale: 24, ease: "power2.in", duration: 0.28 }, 0.52);
+          flowerTl.to(".flower-bg-col-left", { autoAlpha: 0, duration: 0.14, ease: "power2.in" }, 0.52);
+          flowerTl.to(".flower-bg-col-right", { autoAlpha: 0, duration: 0.14, ease: "power2.in" }, 0.52);
 
-        // PHASE 5: Seamless Off-White / White Screen Transition into next section
-        flowerTl.to(".flower-white-transition", { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.74);
+          flowerTl.to(".flower-art-wrapper", { scale: 16, ease: "power2.in", duration: 0.28 }, 0.52);
 
-        section._flowerTl = flowerTl;
+          flowerTl.to(".flower-white-transition", { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.74);
+
+          section._flowerTl = flowerTl;
+        });
+
+        section._flowerMm = mm;
       }
 
       if (document.readyState === "loading") {
@@ -3002,14 +3909,15 @@
             const items = wrapper.querySelectorAll(".flip-list-w > li");
             if (!items.length) return;
 
+            const isMobileViewport = () => window.matchMedia("(max-width: 767px)").matches;
+
             items.forEach((li, index) => {
-              const container = li.querySelector(".flip-card-container");
               const item = li.querySelector(".flip-item");
               const imgEl = li.querySelector(".flip-project-img");
+              const visitBtn = li.querySelector(".flip-visit-btn");
               const isLeft = (index % 2 === 0);
               const direction = isLeft ? -1 : 1;
 
-              // 1. Alternating fly-in & pop animation on BOTH box (.flip-item) and inner image (.flip-project-img)
               if (item) {
                 const flyTl = gsap.timeline({
                   scrollTrigger: {
@@ -3021,8 +3929,6 @@
                   }
                 });
 
-                // Pop out from LEFT and RIGHT side of the screen (purely horizontal, not from below)
-                // with center-slit clipPath expansion, back-scale pop, and inner image counter-zoom
                 flyTl.fromTo(
                   item,
                   {
@@ -3040,7 +3946,6 @@
                   0
                 );
 
-                // Inner image counter-motion (scale: 1.8 -> 1, xPercent: counter-direction -> 0)
                 if (imgEl) {
                   flyTl.fromTo(
                     imgEl,
@@ -3057,9 +3962,16 @@
                     0
                   );
                 }
+
+                if (visitBtn && isMobileViewport()) {
+                  flyTl.fromTo(
+                    visitBtn,
+                    { y: 12, opacity: 0 },
+                    { y: 0, opacity: 1, ease: "power2.out", duration: 0.35 },
+                    0.65
+                  );
+                }
               }
-
-
             });
           });
 
@@ -3090,7 +4002,7 @@
               </svg>
             </div>
 
-            <!-- SVG Winding Road Canvas -->
+            <!-- SVG Winding Road Canvas (Desktop) -->
             <svg class="journey-svg-canvas" viewBox="0 0 1920 1080" preserveAspectRatio="none">
               <path id="road-extrude" class="road-path" d="M -0.0 1060.0 C 55.4 1022.8, 113.9 990.1, 174.7 962.4 C 235.5 934.7, 298.6 911.9, 363.0 894.5 C 427.4 877.0, 493.2 865.1, 559.4 856.0 C 625.6 846.9, 692.2 840.5, 758.4 834.5 C 824.6 828.5, 890.8 823.1, 957.4 817.7 C 1024.0 812.2, 1091.4 806.5, 1158.9 800.6 C 1226.3 794.8, 1293.5 789.0, 1358.7 784.2 C 1423.9 779.4, 1485.3 777.1, 1550.4 770.4 C 1615.4 763.8, 1696.3 754.7, 1762.5 725.1 C 1828.8 695.4, 1831.3 612.1, 1782.2 562.2 C 1733.1 512.3, 1656.2 520.8, 1586.7 519.9 C 1517.2 519.0, 1452.7 513.0, 1387.3 510.3 C 1321.8 507.6, 1255.2 508.5, 1188.2 511.5 C 1121.2 514.5, 1053.9 519.6, 987.1 524.9 C 920.2 530.2, 853.7 535.6, 787.4 538.5 C 721.2 541.3, 655.6 540.5, 589.0 539.8 C 522.5 539.0, 453.8 542.5, 385.5 541.1 C 317.1 539.7, 245.2 520.5, 202.0 462.3 C 158.8 404.1, 207.2 335.2, 271.6 304.1 C 335.9 272.9, 401.6 271.5, 468.1 269.8 C 534.6 268.1, 601.8 267.2, 668.4 263.5 C 734.9 259.8, 800.1 250.4, 866.4 248.4 C 932.7 246.4, 1002.6 262.3, 1071.1 278.9 C 1139.6 295.5, 1189.9 254.3, 1246.0 215.7 C 1302.1 177.1, 1370.2 166.4, 1435.9 154.4 C 1501.6 142.3, 1567.0 130.2, 1630.6 110.3 C 1694.3 90.4, 1756.9 66.0, 1820.0 45.0" fill="none" stroke="#22180c" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 8)" />
               <path id="road-border" class="road-path" d="M -0.0 1060.0 C 55.4 1022.8, 113.9 990.1, 174.7 962.4 C 235.5 934.7, 298.6 911.9, 363.0 894.5 C 427.4 877.0, 493.2 865.1, 559.4 856.0 C 625.6 846.9, 692.2 840.5, 758.4 834.5 C 824.6 828.5, 890.8 823.1, 957.4 817.7 C 1024.0 812.2, 1091.4 806.5, 1158.9 800.6 C 1226.3 794.8, 1293.5 789.0, 1358.7 784.2 C 1423.9 779.4, 1485.3 777.1, 1550.4 770.4 C 1615.4 763.8, 1696.3 754.7, 1762.5 725.1 C 1828.8 695.4, 1831.3 612.1, 1782.2 562.2 C 1733.1 512.3, 1656.2 520.8, 1586.7 519.9 C 1517.2 519.0, 1452.7 513.0, 1387.3 510.3 C 1321.8 507.6, 1255.2 508.5, 1188.2 511.5 C 1121.2 514.5, 1053.9 519.6, 987.1 524.9 C 920.2 530.2, 853.7 535.6, 787.4 538.5 C 721.2 541.3, 655.6 540.5, 589.0 539.8 C 522.5 539.0, 453.8 542.5, 385.5 541.1 C 317.1 539.7, 245.2 520.5, 202.0 462.3 C 158.8 404.1, 207.2 335.2, 271.6 304.1 C 335.9 272.9, 401.6 271.5, 468.1 269.8 C 534.6 268.1, 601.8 267.2, 668.4 263.5 C 734.9 259.8, 800.1 250.4, 866.4 248.4 C 932.7 246.4, 1002.6 262.3, 1071.1 278.9 C 1139.6 295.5, 1189.9 254.3, 1246.0 215.7 C 1302.1 177.1, 1370.2 166.4, 1435.9 154.4 C 1501.6 142.3, 1567.0 130.2, 1630.6 110.3 C 1694.3 90.4, 1756.9 66.0, 1820.0 45.0" fill="none" stroke="#000000" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" />
@@ -3105,6 +4017,24 @@
                 <circle class="road-indicator-glow" r="22" fill="#ffd000" />
                 <circle r="11" fill="#ffe600" stroke="#000000" stroke-width="3" />
                 <circle r="4.5" fill="#ffffff" />
+              </g>
+            </svg>
+
+            <!-- SVG Winding Road Canvas (Mobile Portrait S-Curve) -->
+            <svg class="journey-svg-canvas-mobile" viewBox="0 0 400 2220" preserveAspectRatio="none" aria-hidden="true">
+              <path id="road-extrude-mobile" class="road-path-mobile" d="M 55 180 C 55 305, 345 305, 345 430 C 345 565, 55 565, 55 700 C 55 840, 345 840, 345 980 C 345 1115, 55 1115, 55 1250 C 55 1380, 345 1380, 345 1510 C 345 1635, 55 1635, 55 1760 C 55 1880, 345 1880, 345 2000 C 345 2070, 315 2110, 275 2135" fill="none" stroke="#22180c" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 5)" />
+              <path id="road-border-mobile" class="road-path-mobile" d="M 55 180 C 55 305, 345 305, 345 430 C 345 565, 55 565, 55 700 C 55 840, 345 840, 345 980 C 345 1115, 55 1115, 55 1250 C 55 1380, 345 1380, 345 1510 C 345 1635, 55 1635, 55 1760 C 55 1880, 345 1880, 345 2000 C 345 2070, 315 2110, 275 2135" fill="none" stroke="#000000" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="road-surface-mobile" class="road-path-mobile" d="M 55 180 C 55 305, 345 305, 345 430 C 345 565, 55 565, 55 700 C 55 840, 345 840, 345 980 C 345 1115, 55 1115, 55 1250 C 55 1380, 345 1380, 345 1510 C 345 1635, 55 1635, 55 1760 C 55 1880, 345 1880, 345 2000 C 345 2070, 315 2110, 275 2135" fill="none" stroke="#fffbf0" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="road-stripe-mobile" class="road-path-mobile" d="M 55 180 C 55 305, 345 305, 345 430 C 345 565, 55 565, 55 700 C 55 840, 345 840, 345 980 C 345 1115, 55 1115, 55 1250 C 55 1380, 345 1380, 345 1510 C 345 1635, 55 1635, 55 1760 C 55 1880, 345 1880, 345 2000 C 345 2070, 315 2110, 275 2135" fill="none" stroke="#ffd000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Paper Airplane Trajectory Line (Mobile) -->
+              <path d="M 275 2135 Q 320 2125, 345 2095" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="5 5" />
+
+              <!-- Moving Glowing Indicator Bead (Mobile) -->
+              <g id="road-indicator-mobile" style="opacity: 0;">
+                <circle class="road-indicator-glow" r="18" fill="#ffd000" />
+                <circle r="9" fill="#ffe600" stroke="#000000" stroke-width="2.5" />
+                <circle r="3.5" fill="#ffffff" />
               </g>
             </svg>
 
@@ -3364,189 +4294,395 @@
                 const titleBanner = section.querySelector(".journey-title-banner");
                 const roadIndicator = section.querySelector("#road-indicator");
                 const roadPaths = section.querySelectorAll(".road-path");
-                const airplane = section.querySelector("#m9-airplane");
-
-                // Initialize SVG road paths stroke length
                 const roadStripe = section.querySelector("#road-stripe");
-                if (roadStripe) {
-                  const totalLen = roadStripe.getTotalLength();
-                  roadPaths.forEach(p => {
-                    p.style.strokeDasharray = totalLen;
-                    p.style.strokeDashoffset = totalLen;
-                  });
-                }
-
-                // Milestone progress definitions
+                const airplane = section.querySelector("#m9-airplane");
                 const milestones = [
-                  { el: "#m1-beginning", prog: 0.038 },
-                  { el: "#m2-school", prog: 0.103 },
-                  { el: "#m3-class12", prog: 0.170 },
-                  { el: "#m4-college", prog: 0.269 },
-                  { el: "#m6-creator", prog: 0.446 },
-                  { el: "#m5-projects", prog: 0.616 },
-                  { el: "#m7-startup", prog: 0.788 },
-                  { el: "#m8-future", prog: 0.938 }
+                  { el: "#m1-beginning", prog: 0.04 },
+                  { el: "#m2-school", prog: 0.14 },
+                  { el: "#m3-class12", prog: 0.25 },
+                  { el: "#m4-college", prog: 0.38 },
+                  { el: "#m5-projects", prog: 0.56 },
+                  { el: "#m6-creator", prog: 0.68 },
+                  { el: "#m7-startup", prog: 0.80 },
+                  { el: "#m8-future", prog: 0.92 }
                 ];
 
-                milestones.forEach(m => {
-                  const node = section.querySelector(m.el);
-                  if (node) gsap.set(node, { autoAlpha: 0, scale: 0.75, y: 35 });
-                });
-                if (titleBanner) gsap.set(titleBanner, { autoAlpha: 0, scale: 0.7, y: -40, rotate: -10 });
-                if (airplane) gsap.set(airplane, { autoAlpha: 0, scale: 0.6, x: -30, y: 30 });
+                const journeyMm = gsap.matchMedia();
 
-                const title = split(titleEl, "chars");
+                journeyMm.add("(min-width: 768px)", () => {
+                  if (roadStripe) {
+                    const totalLen = roadStripe.getTotalLength();
+                    roadPaths.forEach(p => {
+                      p.style.strokeDasharray = totalLen;
+                      p.style.strokeDashoffset = totalLen;
+                    });
+                  }
 
-                // Master Timeline synchronized to scroll
-                const tl = gsap.timeline({
-                  scrollTrigger: {
-                    trigger: section,
-                    start: "top top",
-                    end: "bottom bottom",
-                    invalidateOnRefresh: true,
-                    scrub: 0.8,
-                  },
-                });
+                  milestones.forEach(m => {
+                    const node = section.querySelector(m.el);
+                    if (node) gsap.set(node, { autoAlpha: 0, scale: 0.75, y: 35 });
+                  });
+                  if (titleBanner) gsap.set(titleBanner, { autoAlpha: 0, scale: 0.7, y: -40, rotate: -10 });
+                  if (airplane) gsap.set(airplane, { autoAlpha: 0, scale: 0.6, x: -30, y: 30 });
 
-                // 1. Initial Cloud Pop-Up
-                if (title && title.length) {
-                  gsap.set(title, {
-                    scale: 0,
-                    rotation: (i) => Math.random() * 360 - 180,
+                  const title = split(titleEl, "chars");
+
+                  const tl = gsap.timeline({
+                    scrollTrigger: {
+                      trigger: section,
+                      start: "top top",
+                      end: "bottom bottom",
+                      invalidateOnRefresh: true,
+                      scrub: 0.8,
+                    },
                   });
 
-                  tl.to(title, {
-                    scale: 1,
-                    duration: 0.2,
-                    rotation: 0,
-                    ease: "expo.out",
-                    stagger: {
-                      each: 0.05,
-                      from: "random",
+                  if (title && title.length) {
+                    gsap.set(title, {
+                      scale: 0,
+                      rotation: (i) => Math.random() * 360 - 180,
+                    });
+
+                    tl.to(title, {
+                      scale: 1,
+                      duration: 0.2,
+                      rotation: 0,
+                      ease: "expo.out",
+                      stagger: {
+                        each: 0.05,
+                        from: "random",
+                      },
+                    }, 0);
+
+                    tl.to(title, {
+                      autoAlpha: 0,
+                      scale: 0.6,
+                      duration: 0.5,
+                      ease: "power2.in"
+                    }, 1.0);
+                  }
+
+                  tl.fromTo(
+                    video,
+                    {
+                      clipPath: "inset(10% 50% 10% 50%)",
+                      yPercent: 100,
+                      scale: 0.5,
                     },
-                  }, 0);
-
-                  tl.to(title, {
-                    autoAlpha: 0,
-                    scale: 0.6,
-                    duration: 0.5,
-                    ease: "power2.in"
-                  }, 1.0);
-                }
-
-                tl.fromTo(
-                  video,
-                  {
-                    clipPath: "inset(10% 50% 10% 50%)",
-                    yPercent: 100,
-                    scale: 0.5,
-                  },
-                  {
-                    ease: "power3.inOut",
-                    clipPath: "inset(0% 0% 0% 0%)",
-                    duration: 1.8,
-                    yPercent: 0,
-                    scale: 1,
-                  },
-                  0
-                );
-
-                tl.fromTo(
-                  img,
-                  {
-                    scale: 2.8,
-                    yPercent: 40,
-                  },
-                  {
-                    scale: 1,
-                    duration: 1.8,
-                    yPercent: 0,
-                    ease: "power3.inOut",
-                  },
-                  0
-                );
-
-                // 2. Journey Overlay Appears once cloud popup finishes
-                if (stageWrap) {
-                  tl.set(stageWrap, { autoAlpha: 1 }, 1.8);
-                }
-
-                if (titleBanner) {
-                  tl.to(titleBanner, {
-                    autoAlpha: 1,
-                    scale: 1,
-                    y: 0,
-                    rotate: -3,
-                    duration: 0.6,
-                    ease: "back.out(1.5)"
-                  }, 1.9);
-                }
-
-                if (roadIndicator) {
-                  tl.to(roadIndicator, { autoAlpha: 1, duration: 0.2 }, 2.1);
-                }
-
-                // 3. Draw Road + Travel Moving Indicator along SVG MotionPath
-                const roadDuration = 6.8;
-                const roadStart = 2.2;
-
-                if (roadPaths && roadPaths.length) {
-                  tl.to(roadPaths, {
-                    strokeDashoffset: 0,
-                    duration: roadDuration,
-                    ease: "none"
-                  }, roadStart);
-                }
-
-                if (roadIndicator && roadStripe) {
-                  tl.to(roadIndicator, {
-                    motionPath: {
-                      path: roadStripe,
-                      align: roadStripe,
-                      alignOrigin: [0.5, 0.5],
-                      autoRotate: false
+                    {
+                      ease: "power3.inOut",
+                      clipPath: "inset(0% 0% 0% 0%)",
+                      duration: 1.8,
+                      yPercent: 0,
+                      scale: 1,
                     },
-                    duration: roadDuration,
-                    ease: "none"
-                  }, roadStart);
-                }
+                    0
+                  );
 
-                // Staggered milestone reveals synchronized with moving indicator
-                milestones.forEach(m => {
-                  const node = section.querySelector(m.el);
-                  if (node) {
-                    const mTime = roadStart + (roadDuration * m.prog);
-                    tl.to(node, {
+                  tl.fromTo(
+                    img,
+                    {
+                      scale: 2.8,
+                      yPercent: 40,
+                    },
+                    {
+                      scale: 1,
+                      duration: 1.8,
+                      yPercent: 0,
+                      ease: "power3.inOut",
+                    },
+                    0
+                  );
+
+                  if (stageWrap) {
+                    tl.set(stageWrap, { autoAlpha: 1 }, 1.8);
+                  }
+
+                  if (titleBanner) {
+                    tl.to(titleBanner, {
                       autoAlpha: 1,
                       scale: 1,
                       y: 0,
-                      duration: 0.45,
-                      ease: "back.out(1.4)"
-                    }, Math.max(roadStart, mTime - 0.08));
+                      rotate: -3,
+                      duration: 0.6,
+                      ease: "back.out(1.5)"
+                    }, 1.9);
                   }
+
+                  if (roadIndicator) {
+                    tl.to(roadIndicator, { autoAlpha: 1, duration: 0.2 }, 2.1);
+                  }
+
+                  const roadDuration = 6.8;
+                  const roadStart = 2.2;
+
+                  if (roadPaths && roadPaths.length) {
+                    tl.to(roadPaths, {
+                      strokeDashoffset: 0,
+                      duration: roadDuration,
+                      ease: "none"
+                    }, roadStart);
+                  }
+
+                  if (roadIndicator && roadStripe) {
+                    tl.to(roadIndicator, {
+                      motionPath: {
+                        path: roadStripe,
+                        align: roadStripe,
+                        alignOrigin: [0.5, 0.5],
+                        autoRotate: false
+                      },
+                      duration: roadDuration,
+                      ease: "none"
+                    }, roadStart);
+                  }
+
+                  milestones.forEach(m => {
+                    const node = section.querySelector(m.el);
+                    if (node) {
+                      const mTime = roadStart + (roadDuration * m.prog);
+                      tl.to(node, {
+                        autoAlpha: 1,
+                        scale: 1,
+                        y: 0,
+                        duration: 0.45,
+                        ease: "back.out(1.4)"
+                      }, Math.max(roadStart, mTime - 0.08));
+                    }
+                  });
+
+                  if (airplane) {
+                    tl.to(airplane, {
+                      autoAlpha: 1,
+                      scale: 1,
+                      x: 0,
+                      y: 0,
+                      duration: 0.5,
+                      ease: "back.out(1.2)"
+                    }, 8.8);
+
+                    tl.to(airplane, {
+                      x: 35,
+                      y: -30,
+                      duration: 0.8,
+                      ease: "sine.out"
+                    }, 9.2);
+                  }
+
+                  tl.to({}, { duration: 1.0 }, 9.5);
                 });
 
-                // 4. Yellow Origami Airplane launches and glides at end
-                if (airplane) {
-                  tl.to(airplane, {
-                    autoAlpha: 1,
-                    scale: 1,
-                    x: 0,
-                    y: 0,
-                    duration: 0.5,
-                    ease: "back.out(1.2)"
-                  }, 8.8);
+                journeyMm.add("(max-width: 767px)", () => {
+                  const stageInner = section.querySelector(".journey-stage-inner");
+                  const roadIndicatorM = section.querySelector("#road-indicator-mobile");
+                  const roadPathsM = section.querySelectorAll(".road-path-mobile");
+                  const roadStripeM = section.querySelector("#road-stripe-mobile");
+                  const mobileMilestones = [
+                    { el: "#m1-beginning", prog: 0.03 },
+                    { el: "#m2-school", prog: 0.14 },
+                    { el: "#m3-class12", prog: 0.28 },
+                    { el: "#m4-college", prog: 0.42 },
+                    { el: "#m5-projects", prog: 0.56 },
+                    { el: "#m6-creator", prog: 0.70 },
+                    { el: "#m7-startup", prog: 0.83 },
+                    { el: "#m8-future", prog: 0.94 }
+                  ];
 
-                  tl.to(airplane, {
-                    x: 35,
-                    y: -30,
-                    duration: 0.8,
-                    ease: "sine.out"
-                  }, 9.2);
-                }
+                  if (roadStripeM) {
+                    const totalLenM = roadStripeM.getTotalLength();
+                    roadPathsM.forEach(p => {
+                      p.style.strokeDasharray = totalLenM;
+                      p.style.strokeDashoffset = totalLenM;
+                    });
+                  }
 
-                // Final hold before unpinning to next section
-                tl.to({}, { duration: 1.0 }, 9.5);
+                  if (stageWrap) gsap.set(stageWrap, { autoAlpha: 0 });
+                  if (stageInner) gsap.set(stageInner, { y: 0 });
+                  mobileMilestones.forEach(m => {
+                    const node = section.querySelector(m.el);
+                    if (node) gsap.set(node, { autoAlpha: 0, scale: 0.78, y: 30 });
+                  });
+                  if (titleBanner) gsap.set(titleBanner, { autoAlpha: 0, scale: 0.72, y: -30, rotate: -8 });
+                  if (airplane) gsap.set(airplane, { autoAlpha: 0, scale: 0.6, x: -25, y: 25 });
+                  if (roadIndicatorM) gsap.set(roadIndicatorM, { autoAlpha: 0 });
+
+                  let titleSplit = null;
+                  let title = [];
+                  if (titleEl) {
+                    titleEl.setAttribute("aria-label", titleEl.textContent);
+                    titleSplit = new SplitText(titleEl, { type: "chars" });
+                    if (titleSplit && titleSplit.chars) {
+                      titleSplit.chars.forEach((char) => {
+                        if (char && typeof char.setAttribute === "function") {
+                          char.setAttribute("aria-hidden", "true");
+                        }
+                      });
+                      title = titleSplit.chars;
+                    }
+                  }
+
+                  const tl = gsap.timeline({
+                    scrollTrigger: {
+                      trigger: section,
+                      start: "top top",
+                      end: "bottom bottom",
+                      invalidateOnRefresh: true,
+                      scrub: 0.8,
+                    },
+                  });
+
+                  if (title && title.length) {
+                    gsap.set(title, {
+                      scale: 0,
+                      rotation: (i) => Math.random() * 360 - 180,
+                    });
+
+                    tl.to(title, {
+                      scale: 1,
+                      duration: 0.2,
+                      rotation: 0,
+                      ease: "expo.out",
+                      stagger: {
+                        each: 0.05,
+                        from: "random",
+                      },
+                    }, 0);
+
+                    tl.to(title, {
+                      autoAlpha: 0,
+                      scale: 0.6,
+                      duration: 0.5,
+                      ease: "power2.in"
+                    }, 1.0);
+                  }
+
+                  tl.fromTo(
+                    video,
+                    {
+                      clipPath: "inset(10% 50% 10% 50%)",
+                      yPercent: 100,
+                      scale: 0.5,
+                    },
+                    {
+                      ease: "power3.inOut",
+                      clipPath: "inset(0% 0% 0% 0%)",
+                      duration: 1.8,
+                      yPercent: 0,
+                      scale: 1,
+                    },
+                    0
+                  );
+
+                  tl.fromTo(
+                    img,
+                    {
+                      scale: 2.8,
+                      yPercent: 40,
+                    },
+                    {
+                      scale: 1,
+                      duration: 1.8,
+                      yPercent: 0,
+                      ease: "power3.inOut",
+                    },
+                    0
+                  );
+
+                  if (stageWrap) {
+                    tl.set(stageWrap, { autoAlpha: 1 }, 1.8);
+                  }
+
+                  if (titleBanner) {
+                    tl.to(titleBanner, {
+                      autoAlpha: 1,
+                      scale: 1,
+                      y: 0,
+                      rotate: -2.5,
+                      duration: 0.55,
+                      ease: "back.out(1.5)"
+                    }, 1.85);
+                  }
+
+                  if (roadIndicatorM) {
+                    tl.to(roadIndicatorM, { autoAlpha: 1, duration: 0.2 }, 2.1);
+                  }
+
+                  const roadDuration = 6.8;
+                  const roadStart = 2.2;
+
+                  if (roadPathsM && roadPathsM.length) {
+                    tl.to(roadPathsM, {
+                      strokeDashoffset: 0,
+                      duration: roadDuration,
+                      ease: "none"
+                    }, roadStart);
+                  }
+
+                  if (roadIndicatorM && roadStripeM) {
+                    tl.to(roadIndicatorM, {
+                      motionPath: {
+                        path: roadStripeM,
+                        align: roadStripeM,
+                        alignOrigin: [0.5, 0.5],
+                        autoRotate: false
+                      },
+                      duration: roadDuration,
+                      ease: "none"
+                    }, roadStart);
+                  }
+
+                  if (stageInner && stageWrap) {
+                    tl.to(stageInner, {
+                      y: () => Math.min(0, -(stageInner.offsetHeight - stageWrap.clientHeight + 24)),
+                      duration: roadDuration,
+                      ease: "none"
+                    }, roadStart);
+                  }
+
+                  mobileMilestones.forEach(m => {
+                    const node = section.querySelector(m.el);
+                    if (node) {
+                      const mTime = roadStart + (roadDuration * m.prog);
+                      tl.to(node, {
+                        autoAlpha: 1,
+                        scale: 1,
+                        y: 0,
+                        duration: 0.45,
+                        ease: "back.out(1.4)"
+                      }, Math.max(roadStart, mTime - 0.14));
+                    }
+                  });
+
+                  if (airplane) {
+                    tl.to(airplane, {
+                      autoAlpha: 1,
+                      scale: 1,
+                      x: 0,
+                      y: 0,
+                      duration: 0.45,
+                      ease: "back.out(1.2)"
+                    }, 8.75);
+
+                    tl.to(airplane, {
+                      x: 20,
+                      y: -22,
+                      duration: 0.75,
+                      ease: "sine.out"
+                    }, 9.15);
+                  }
+
+                  tl.to({}, { duration: 1.0 }, 9.4);
+
+                  return () => {
+                    if (titleSplit && typeof titleSplit.revert === "function") {
+                      titleSplit.revert();
+                    }
+                    roadPathsM.forEach(p => {
+                      p.style.strokeDasharray = "";
+                      p.style.strokeDashoffset = "";
+                    });
+                  };
+                });
               });
             }
           </script>
@@ -3846,16 +4982,19 @@
           display: flex;
           align-items: center;
           gap: 16px;
-          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease;
+          transition: background-color 0.25s ease, border-color 0.25s ease;
           cursor: default;
-          will-change: transform, opacity;
+          will-change: transform, opacity, box-shadow;
           position: relative;
           min-height: 140px;
+          transform-style: preserve-3d;
         }
 
-        .service-card:hover {
-          transform: translate(-4px, -4px);
-          box-shadow: 9px 9px 0px var(--shadow-ink);
+        @media (prefers-reduced-motion: reduce) {
+          .service-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px var(--shadow-ink);
+          }
         }
 
         .service-icon-box {
@@ -3941,6 +5080,119 @@
           .services-row-bottom .service-card {
             width: 100%;
             max-width: none;
+          }
+        }
+
+        @media screen and (max-width: 767px) {
+          .services-track-sec {
+            height: auto !important;
+            overflow: clip !important;
+            padding: 3rem 1rem 3.5rem !important;
+          }
+          .services-sticky-viewport {
+            position: relative !important;
+            top: auto !important;
+            height: auto !important;
+            overflow: visible !important;
+            display: block !important;
+            border-radius: 20px;
+          }
+          .services-bg-frame {
+            position: absolute !important;
+            inset: 0 !important;
+            clip-path: none !important;
+            transform: none !important;
+            border-radius: 20px;
+            border: 3px solid var(--border-ink);
+            box-shadow: 5px 5px 0px var(--shadow-ink);
+          }
+          .services-bg-img {
+            transform: none !important;
+          }
+          .services-content-overlay {
+            position: relative !important;
+            inset: auto !important;
+            padding: 1.75rem 0.9rem 2rem !important;
+          }
+          .services-header-box {
+            margin-bottom: 1.75rem !important;
+          }
+          .header-ill-left,
+          .header-ill-right {
+            display: none !important;
+          }
+          .my-badge {
+            padding: 3px 20px;
+            transform: rotate(-4deg) translateY(10px);
+          }
+          .my-badge span {
+            font-size: 22px;
+          }
+          .services-title-card {
+            padding: 8px 24px;
+            border-radius: 16px;
+          }
+          .services-title-card h2 {
+            font-size: clamp(34px, 10vw, 48px);
+            gap: 8px;
+          }
+          .services-title-coral-backing {
+            border-radius: 18px;
+          }
+          .title-accent-left {
+            left: -20px;
+            top: 10px;
+            transform: rotate(-30deg) scale(0.75);
+          }
+          .title-accent-right {
+            right: -18px;
+            top: 8px;
+            transform: rotate(25deg) scale(0.75);
+          }
+          .services-sub-banner {
+            padding: 5px 18px;
+          }
+          .services-sub-banner span {
+            font-size: 14px;
+          }
+          .banner-accents {
+            display: none;
+          }
+          .services-cards-grid {
+            gap: 14px;
+          }
+          .services-row-top,
+          .services-row-bottom {
+            gap: 14px;
+            max-width: 100%;
+          }
+          .service-card {
+            padding: 14px;
+            gap: 12px;
+            min-height: 0;
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px var(--shadow-ink);
+            width: 100%;
+            box-sizing: border-box;
+          }
+          .service-icon-box {
+            width: 56px;
+            height: 56px;
+          }
+          .service-icon-box svg {
+            width: 100%;
+            height: 100%;
+          }
+          .service-content-box {
+            min-width: 0;
+          }
+          .service-title-pill {
+            font-size: 14.5px;
+            padding: 3px 10px;
+          }
+          .service-desc {
+            font-size: 12.5px;
+            line-height: 1.42;
           }
         }
       </style>
@@ -4187,109 +5439,233 @@
               const capsules = section.querySelectorAll(".comic-capsule");
               const cards = section.querySelectorAll(".service-card");
 
-              // Clean up previous trigger if any
+              // Clean up previous trigger/matchMedia if any
+              if (section._servicesMm) {
+                section._servicesMm.revert();
+              }
               if (section._servicesTl) {
                 section._servicesTl.kill();
               }
 
-              // Initial states for scrub timeline
-              gsap.set(headerBox, { autoAlpha: 0, scale: 0.82, y: 40 });
-              gsap.set(illLeft, { autoAlpha: 0, x: -70, rotation: -22 });
-              gsap.set(illRight, { autoAlpha: 0, x: 70, rotation: 22 });
-              gsap.set(capsules, { autoAlpha: 0, scale: 0 });
-              gsap.set(cards, { autoAlpha: 0, y: 50, scale: 0.88 });
+              const servicesMm = gsap.matchMedia();
+              section._servicesMm = servicesMm;
 
-              const tl = gsap.timeline({
-                scrollTrigger: {
-                  trigger: section,
-                  start: "top top",
-                  end: "bottom bottom",
-                  scrub: 0.8,
-                  invalidateOnRefresh: true,
-                }
-              });
-              section._servicesTl = tl;
+              servicesMm.add("(min-width: 768px)", () => {
+                gsap.set(headerBox, { autoAlpha: 0, scale: 0.82, y: 40 });
+                gsap.set(illLeft, { autoAlpha: 0, x: -70, rotation: -22 });
+                gsap.set(illRight, { autoAlpha: 0, x: 70, rotation: 22 });
+                gsap.set(capsules, { autoAlpha: 0, scale: 0 });
+                gsap.set(cards, { autoAlpha: 0, y: 50, scale: 0.88 });
 
-              // PHASE 1: BACKGROUND CLOUD-EXPAND ANIMATION (0.0 to 2.8)
-              tl.fromTo(
-                frame,
-                {
-                  clipPath: "inset(10% 50% 10% 50%)",
-                  yPercent: 100,
-                  scale: 0.5,
-                },
-                {
-                  clipPath: "inset(0% 0% 0% 0%)",
-                  yPercent: 0,
-                  scale: 1,
-                  duration: 2.8,
-                  ease: "power3.inOut",
-                },
-                0
-              );
+                const tl = gsap.timeline({
+                  scrollTrigger: {
+                    trigger: section,
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 0.8,
+                    invalidateOnRefresh: true,
+                  }
+                });
+                section._servicesTl = tl;
 
-              tl.fromTo(
-                img,
-                {
-                  scale: 2.8,
-                  yPercent: 40,
-                },
-                {
-                  scale: 1,
-                  yPercent: 0,
-                  duration: 2.8,
-                  ease: "power3.inOut",
-                },
-                0
-              );
+                tl.fromTo(
+                  frame,
+                  {
+                    clipPath: "inset(10% 50% 10% 50%)",
+                    yPercent: 100,
+                    scale: 0.5,
+                  },
+                  {
+                    clipPath: "inset(0% 0% 0% 0%)",
+                    yPercent: 0,
+                    scale: 1,
+                    duration: 2.8,
+                    ease: "power3.inOut",
+                  },
+                  0
+                );
 
-              // PHASE 2: SERVICES HEADING & ILLUSTRATIONS REVEAL (2.8 to 4.2)
-              tl.to(headerBox, {
-                autoAlpha: 1,
-                y: 0,
-                scale: 1,
-                duration: 1.2,
-                ease: "back.out(1.5)"
-              }, 2.8);
+                tl.fromTo(
+                  img,
+                  {
+                    scale: 2.8,
+                    yPercent: 40,
+                  },
+                  {
+                    scale: 1,
+                    yPercent: 0,
+                    duration: 2.8,
+                    ease: "power3.inOut",
+                  },
+                  0
+                );
 
-              tl.to(illLeft, {
-                autoAlpha: 1,
-                x: 0,
-                rotation: -8,
-                duration: 1.1,
-                ease: "power2.out"
-              }, 3.0);
-
-              tl.to(illRight, {
-                autoAlpha: 1,
-                x: 0,
-                rotation: 7,
-                duration: 1.1,
-                ease: "power2.out"
-              }, 3.0);
-
-              tl.to(capsules, {
-                autoAlpha: 1,
-                scale: 1,
-                duration: 0.5,
-                stagger: 0.08,
-                ease: "back.out(2)"
-              }, 3.4);
-
-              // PHASE 3: SERVICE CARDS REVEAL SEQUENTIALLY WITH USER SCROLL (4.2 to 7.8)
-              const cardTimes = [4.2, 4.9, 5.6, 6.4, 7.1];
-              cards.forEach((card, idx) => {
-                tl.to(card, {
+                tl.to(headerBox, {
                   autoAlpha: 1,
                   y: 0,
                   scale: 1,
-                  duration: 0.8,
-                  ease: "back.out(1.4)"
-                }, cardTimes[idx]);
+                  duration: 1.2,
+                  ease: "back.out(1.5)"
+                }, 2.8);
+
+                tl.to(illLeft, {
+                  autoAlpha: 1,
+                  x: 0,
+                  rotation: -8,
+                  duration: 1.1,
+                  ease: "power2.out"
+                }, 3.0);
+
+                tl.to(illRight, {
+                  autoAlpha: 1,
+                  x: 0,
+                  rotation: 7,
+                  duration: 1.1,
+                  ease: "power2.out"
+                }, 3.0);
+
+                tl.to(capsules, {
+                  autoAlpha: 1,
+                  scale: 1,
+                  duration: 0.5,
+                  stagger: 0.08,
+                  ease: "back.out(2)"
+                }, 3.4);
+
+                const cardTimes = [4.2, 4.9, 5.6, 6.4, 7.1];
+                cards.forEach((card, idx) => {
+                  tl.to(card, {
+                    autoAlpha: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.8,
+                    ease: "back.out(1.4)"
+                  }, cardTimes[idx]);
+                });
+
+                tl.to({}, { duration: 1.4 }, 7.8);
               });
 
-              // PHASE 4: HOLD PERIOD (7.8 to 9.2) so user can see and interact before scrolling to next section
-              tl.to({}, { duration: 1.4 }, 7.8);
+              servicesMm.add("(max-width: 767px)", () => {
+                gsap.set([frame, img, headerBox, capsules, cards], { clearProps: "all" });
+                gsap.from(headerBox, {
+                  y: 16,
+                  autoAlpha: 0,
+                  duration: 0.45,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                    trigger: headerBox,
+                    start: "top 95%",
+                    once: true,
+                  }
+                });
+                cards.forEach((card) => {
+                  gsap.from(card, {
+                    y: 18,
+                    autoAlpha: 0,
+                    duration: 0.4,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                      trigger: card,
+                      start: "top 95%",
+                      once: true,
+                    }
+                  });
+                });
+              });
+
+              // Subtle GSAP brutalist 3D tilt + reactive offset shadow on pointer hover
+              const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+              const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              if (canHover && !reducedMotion) {
+                cards.forEach((card) => {
+                  if (card.dataset.tiltBound === "1") return;
+                  card.dataset.tiltBound = "1";
+
+                  gsap.set(card, { transformPerspective: 900, transformOrigin: "center center" });
+
+                  const iconBox = card.querySelector(".service-icon-box");
+                  const titlePill = card.querySelector(".service-title-pill");
+
+                  const rotXTo = gsap.quickTo(card, "rotateX", { duration: 0.28, ease: "power2.out" });
+                  const rotYTo = gsap.quickTo(card, "rotateY", { duration: 0.28, ease: "power2.out" });
+                  const xTo = gsap.quickTo(card, "x", { duration: 0.26, ease: "power2.out" });
+
+                  const iconXTo = iconBox ? gsap.quickTo(iconBox, "x", { duration: 0.3, ease: "power2.out" }) : null;
+                  const iconYTo = iconBox ? gsap.quickTo(iconBox, "y", { duration: 0.3, ease: "power2.out" }) : null;
+                  const iconRotTo = iconBox ? gsap.quickTo(iconBox, "rotation", { duration: 0.3, ease: "power2.out" }) : null;
+                  const pillXTo = titlePill ? gsap.quickTo(titlePill, "x", { duration: 0.3, ease: "power2.out" }) : null;
+                  const pillYTo = titlePill ? gsap.quickTo(titlePill, "y", { duration: 0.3, ease: "power2.out" }) : null;
+
+                  const getShadowInk = () =>
+                    getComputedStyle(document.documentElement).getPropertyValue("--shadow-ink").trim() || "#080808";
+
+                  card.addEventListener("pointerenter", () => {
+                    const ink = getShadowInk();
+                    xTo(-3);
+                    gsap.to(card, {
+                      boxShadow: "9px 9px 0px " + ink,
+                      duration: 0.22,
+                      ease: "power2.out",
+                      overwrite: "auto"
+                    });
+                  });
+
+                  card.addEventListener("pointermove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+                    const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+
+                    rotXTo(-ny * 5.5);
+                    rotYTo(nx * 6.5);
+                    xTo(-3 + nx * 1.5);
+
+                    if (iconXTo) iconXTo(nx * 4.5);
+                    if (iconYTo) iconYTo(ny * 4.5);
+                    if (iconRotTo) iconRotTo(nx * 4);
+                    if (pillXTo) pillXTo(nx * 2.5);
+                    if (pillYTo) pillYTo(ny * 1.8);
+
+                    const sx = (8.5 - nx * 2.5).toFixed(1);
+                    const sy = (8.5 - ny * 2.5).toFixed(1);
+                    const ink = getShadowInk();
+                    gsap.to(card, {
+                      boxShadow: sx + "px " + sy + "px 0px " + ink,
+                      duration: 0.22,
+                      ease: "power2.out",
+                      overwrite: "auto"
+                    });
+                  });
+
+                  const resetTilt = () => {
+                    const ink = getShadowInk();
+                    rotXTo(0);
+                    rotYTo(0);
+                    xTo(0);
+                    if (iconXTo) iconXTo(0);
+                    if (iconYTo) iconYTo(0);
+                    if (iconRotTo) iconRotTo(0);
+                    if (pillXTo) pillXTo(0);
+                    if (pillYTo) pillYTo(0);
+
+                    gsap.to(card, {
+                      boxShadow: "6px 6px 0px " + ink,
+                      duration: 0.36,
+                      ease: "power3.out",
+                      overwrite: "auto",
+                      onComplete: () => {
+                        if (!card.matches(":hover")) {
+                          gsap.set(card, { clearProps: "boxShadow" });
+                        }
+                      }
+                    });
+                  };
+
+                  card.addEventListener("pointerleave", resetTilt);
+                  card.addEventListener("pointercancel", resetTilt);
+                });
+              }
             };
 
             addEventListener("GSAPReady", initServicesSectionAnim);
@@ -4703,7 +6079,14 @@
             encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
 
           formFeedback.style.display = 'block';
-          formFeedback.innerHTML = 'Opening your email client to send to <a href="' + mailtoUrl + '" style="color:#080808;text-decoration:underline;">sachit1751@gmail.com</a>.';
+          formFeedback.textContent = 'Opening your email client to send to ';
+          const feedbackLink = document.createElement('a');
+          feedbackLink.href = mailtoUrl;
+          feedbackLink.style.color = '#080808';
+          feedbackLink.style.textDecoration = 'underline';
+          feedbackLink.textContent = 'sachit1751@gmail.com';
+          formFeedback.appendChild(feedbackLink);
+          formFeedback.appendChild(document.createTextNode('.'));
           window.location.href = mailtoUrl;
         });
       }
@@ -4714,62 +6097,87 @@
         const section = document.querySelector("#contact");
         if (!section) return;
 
-        // Animate left banner and social cards
-        gsap.from(".connect-banner-wrap", {
-          y: 35,
-          opacity: 0,
-          duration: 0.65,
-          ease: "back.out(1.4)",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 75%",
-          }
+        const contactMm = gsap.matchMedia();
+
+        contactMm.add("(min-width: 768px)", () => {
+          gsap.from(".connect-banner-wrap", {
+            y: 35,
+            opacity: 0,
+            duration: 0.65,
+            ease: "back.out(1.4)",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 75%",
+              once: true,
+            }
+          });
+
+          gsap.from(".social-neo-card", {
+            x: -35,
+            opacity: 0,
+            stagger: 0.08,
+            duration: 0.55,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 75%",
+              once: true,
+            }
+          });
+
+          gsap.from(".project-banner-wrap", {
+            y: 35,
+            opacity: 0,
+            duration: 0.65,
+            ease: "back.out(1.4)",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 75%",
+              once: true,
+            }
+          });
+
+          gsap.from(".collab-panel-wrap", {
+            scale: 0.9,
+            opacity: 0,
+            duration: 0.55,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 75%",
+              once: true,
+            }
+          });
+
+          gsap.from(".retro-computer-wrap", {
+            scale: 0.85,
+            opacity: 0,
+            duration: 0.6,
+            ease: "back.out(1.5)",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 70%",
+              once: true,
+            }
+          });
         });
 
-        gsap.from(".social-neo-card", {
-          x: -35,
-          opacity: 0,
-          stagger: 0.08,
-          duration: 0.55,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 75%",
-          }
-        });
-
-        // Animate right banner, collab panel, and computer
-        gsap.from(".project-banner-wrap", {
-          y: 35,
-          opacity: 0,
-          duration: 0.65,
-          ease: "back.out(1.4)",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 75%",
-          }
-        });
-
-        gsap.from(".collab-panel-wrap", {
-          scale: 0.9,
-          opacity: 0,
-          duration: 0.55,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 75%",
-          }
-        });
-
-        gsap.from(".retro-computer-wrap", {
-          scale: 0.85,
-          opacity: 0,
-          duration: 0.6,
-          ease: "back.out(1.5)",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 70%",
-          }
+        contactMm.add("(max-width: 767px)", () => {
+          [".connect-banner-wrap", ".social-neo-card", ".project-banner-wrap", ".collab-panel-wrap", ".retro-computer-wrap"].forEach((sel) => {
+            document.querySelectorAll(sel).forEach((el) => {
+              gsap.from(el, {
+                y: 18,
+                opacity: 0,
+                duration: 0.42,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 94%",
+                  once: true,
+                }
+              });
+            });
+          });
         });
 
         // Floating paper airplane
@@ -4789,7 +6197,8 @@
           ease: "power2.out",
           scrollTrigger: {
             trigger: section,
-            start: "top 80%",
+            start: "top 90%",
+            once: true,
           }
         });
       });
@@ -5296,19 +6705,132 @@ AI & 3D: Anthropic Claude API, OpenAI API, Prompt Engineering & Caching, MCP, JS
       var menuSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>';
       var closeSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
+      var headerEl = drawer.querySelector('.mobile-nav-header');
+      var navItems = drawer.querySelectorAll('.mobile-nav-link');
+      var isOpen = false;
       var closeMobileNavDrawer = null;
 
-      function setOpen(open) {
-        drawer.classList.toggle('is-open', open);
-        backdrop.classList.toggle('is-open', open);
-        toggleBtn.setAttribute('aria-expanded', String(open));
+      function syncAriaState(open) {
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
         if (iconEl) iconEl.innerHTML = open ? closeSvg : menuSvg;
       }
-      closeMobileNavDrawer = function () { setOpen(false); };
 
-      toggleBtn.addEventListener('click', function () {
-        setOpen(!drawer.classList.contains('is-open'));
+      function setOpen(open, options) {
+        var nextOpen = Boolean(open);
+        if (nextOpen === isOpen) {
+          syncAriaState(isOpen);
+          return;
+        }
+        isOpen = nextOpen;
+        syncAriaState(isOpen);
+
+        var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hasGsap = typeof window.gsap !== 'undefined';
+
+        if (!hasGsap || prefersReducedMotion) {
+          drawer.classList.toggle('is-open', isOpen);
+          backdrop.classList.toggle('is-open', isOpen);
+          drawer.style.visibility = isOpen ? 'visible' : 'hidden';
+          drawer.style.opacity = isOpen ? '1' : '0';
+          drawer.style.transform = isOpen ? 'translateY(0)' : 'translateY(-24px)';
+          backdrop.style.visibility = isOpen ? 'visible' : 'hidden';
+          backdrop.style.opacity = isOpen ? '1' : '0';
+          if (isOpen && options && options.focusFirst && navItems.length) {
+            navItems[0].focus({ preventScroll: true });
+          } else if (!isOpen && options && options.restoreFocus) {
+            toggleBtn.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        var animTargets = [drawer, backdrop];
+        if (headerEl) animTargets.push(headerEl);
+        navItems.forEach(function (item) { animTargets.push(item); });
+        window.gsap.killTweensOf(animTargets);
+
+        if (isOpen) {
+          drawer.classList.add('is-open');
+          backdrop.classList.add('is-open');
+
+          window.gsap.fromTo(
+            backdrop,
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: 0.28, ease: 'power2.out', overwrite: 'auto' }
+          );
+
+          window.gsap.fromTo(
+            drawer,
+            { autoAlpha: 0, y: -44, scaleY: 0.94 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              scaleY: 1,
+              duration: 0.42,
+              ease: 'power3.out',
+              overwrite: 'auto',
+              onComplete: function () {
+                if (isOpen && options && options.focusFirst && navItems.length) {
+                  navItems[0].focus({ preventScroll: true });
+                }
+              }
+            }
+          );
+
+          var staggerItems = [];
+          if (headerEl) staggerItems.push(headerEl);
+          navItems.forEach(function (item) { staggerItems.push(item); });
+          if (staggerItems.length) {
+            window.gsap.fromTo(
+              staggerItems,
+              { autoAlpha: 0, y: -12 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.28,
+                stagger: 0.035,
+                delay: 0.08,
+                ease: 'power2.out',
+                overwrite: 'auto'
+              }
+            );
+          }
+        } else {
+          window.gsap.to(backdrop, {
+            autoAlpha: 0,
+            duration: 0.22,
+            ease: 'power2.in',
+            overwrite: 'auto',
+            onComplete: function () {
+              if (!isOpen) backdrop.classList.remove('is-open');
+            }
+          });
+
+          window.gsap.to(drawer, {
+            autoAlpha: 0,
+            y: -32,
+            scaleY: 0.96,
+            duration: 0.26,
+            ease: 'power2.in',
+            overwrite: 'auto',
+            onComplete: function () {
+              if (!isOpen) drawer.classList.remove('is-open');
+            }
+          });
+
+          if (options && options.restoreFocus) {
+            toggleBtn.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      syncAriaState(false);
+      closeMobileNavDrawer = function (options) { setOpen(false, options); };
+
+      toggleBtn.addEventListener('click', function (e) {
+        setOpen(!isOpen, { focusFirst: e && e.detail === 0 });
       });
 
       backdrop.addEventListener('click', function () {
@@ -5316,13 +6838,13 @@ AI & 3D: Anthropic Claude API, OpenAI API, Prompt Engineering & Caching, MCP, JS
       });
 
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
-          setOpen(false);
+        if (e.key === 'Escape' && isOpen) {
+          setOpen(false, { restoreFocus: true });
         }
       });
 
       window.addEventListener('resize', function () {
-        if (window.innerWidth >= 768 && drawer.classList.contains('is-open')) {
+        if (window.innerWidth >= 768 && isOpen) {
           setOpen(false);
         }
       });
