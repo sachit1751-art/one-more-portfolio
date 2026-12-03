@@ -62,4 +62,4 @@ Production deployments are configured from the `main` branch.
 
 ---
 
-Built and maintained by **Sachit**. muh mei lelo
+Built and maintained by **Sachit**. m
